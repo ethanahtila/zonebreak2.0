@@ -1,6 +1,6 @@
-(function(root,factory){const api=factory(typeof module==='object'&&module.exports?require('./roster.js'):root.ZoneRoster);if(typeof module==='object'&&module.exports)module.exports=api;else root.Zone=api;})(typeof globalThis!=='undefined'?globalThis:this,(Roster)=>{
+(function(root,factory){const api=factory(typeof module==='object'&&module.exports?require('./roster.js'):root.ZoneRoster,typeof module==='object'&&module.exports?require('./identities.js'):root.ZoneIdentities);if(typeof module==='object'&&module.exports)module.exports=api;else root.Zone=api;})(typeof globalThis!=='undefined'?globalThis:this,(Roster,Identities)=>{
 'use strict';
-const VERSION='1.6.8',DT=1/30,W=1280,H=860,TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const VERSION='1.7.0',DT=1/30,W=1280,H=860,TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const fighters=[
 {id:'rook',name:'Rook',role:'Tank',tag:'HOLD THE FRONT',color:'#f5bc63',dark:'#9f653b',hp:7600,speed:205,range:100,damage:1660,reload:1.05,rate:.64,r:25,description:'A walking fortress. Devastating at arm’s length, but needs cover to close the gap.',attack:'Pile Driver',super:'Faultline',superInfo:'Charge forward, slam nearby enemies, and gain a brief shield.',gadgets:[{name:'Iron Skin',info:'Take 40% less damage for 3 seconds.',cd:17},{name:'Second Wind',info:'Instantly restore 22% of maximum health.',cd:22}],passives:[{name:'Last Stand',info:'Take 15% less damage while below 35% health.'},{name:'Heavy Hands',info:'Basic hits briefly slow the target.'}]},
 {id:'jolt',name:'Jolt',role:'Damage dealer',tag:'MAKE EVERY BURST COUNT',color:'#8bc9ff',dark:'#466cb1',hp:4500,speed:230,range:475,damage:1050,reload:1,rate:.46,r:20,description:'A mid-range burst specialist. Consistent pressure, high damage, and a precise piercing super.',attack:'Tri-Burst',super:'Rail Surge',superInfo:'Fire a powerful piercing energy shot. Walls still block it.',gadgets:[{name:'Speedloader',info:'Instantly refill all three ammo cells.',cd:18},{name:'Power Cell',info:'The next basic attack within 5 seconds deals 45% more damage.',cd:19}],passives:[{name:'Deadeye',info:'Deal 12% more basic damage beyond half your range.'},{name:'Rapid Cycle',info:'Reload ammo 15% faster.'}]},
@@ -378,6 +378,17 @@ function superRange(id){const actor=typeof id==='object'?id:null;const c=actor?s
 }
 function aimPoint(p,angle,superAim=false,distance){const c=combatStats(p),limit=superAim?superRange(p):c.range,r=superAim||c.pattern?.lob||(!p.mutation&&c.classId==='artillery')?clamp(Number.isFinite(distance)?distance:limit,0,limit):limit;return {x:p.x+Math.cos(angle)*r,y:p.y+Math.sin(angle)*r};}
 const botLevelFor=t=>clamp(1+Math.floor((Number(t)||0)/25),1,MAX_LEVEL);
+// Curate after legacy definitions so existing saves can be mapped without losing identity.
+const ROSTER_MIGRATION=Identities.apply(fighters,classes).legacy;
+// Reject whole-kit clones, including clones disguised only by numeric tuning.
+{const gadgetSets=new Set(),passiveSets=new Set();for(const c of fighters){
+ const gkey=()=>JSON.stringify(c.gadgets.map(g=>g.v?.sequence?[g.v.sequence.map(v=>v.type),g.v.target]:[g.type,g.type2]));
+ if(gadgetSets.has(gkey())){const g=c.gadgets[0];for(const type of G_PREF[c.classId]||G_PREF.damage){if(type===g.type||type===g.type2)continue;g.type2=type;g.v2=halfV(G_TYPES[type].v(.5));g.info=G_TYPES[g.type].t(g.v)+'; then '+G_TYPES[type].t(g.v2)+'.';if(!gadgetSets.has(gkey()))break;}}gadgetSets.add(gkey());
+ const pkey=()=>JSON.stringify(c.passives.map(p=>[p.type,p.type2,p.doctrine?.type,p.doctrine?.condition]));
+ if(passiveSets.has(pkey())){const p=c.passives[0];for(const type of P_PREF[c.classId]||P_PREF.damage){if(type===p.type||type===p.type2)continue;p.type2=type;p.n2=P_TYPES[type].v(.4)*.5;p.info=P_TYPES[p.type].t(p.n)+'; also '+P_TYPES[type].t(p.n2)+'.';if(!passiveSets.has(pkey()))break;}}passiveSets.add(pkey());
+}}
+
+for(const list of [EXPANSION_FIGHTERS,NEW_CLASSES_FIGHTERS,SUMMONER_FIGHTERS,SKILLED_FIGHTERS])list.splice(0,list.length,...list.filter(c=>fighters.includes(c)));
 const fighterIndex=new Map(fighters.map(c=>[c.id,c])),fightersByClass=Object.fromEntries(classes.map(g=>[g.id,fighters.filter(c=>c.classId===g.id)]));
 const fighter=id=>fighterIndex.get(id)||fighters[0],mode=id=>modes.find(c=>c.id===id)||modes[0];
 
@@ -570,8 +581,52 @@ function expansionGadget(s,p,i,v,c){let target=v.target==='self'?p:v.target==='a
 function arsenalAttack(s,p,c,i,d){const pat=c.pattern;if(pat.strike){for(const v of basicStrikes(p,c,i,d))scheduleStrike(s,p,v);return;}if(c.classId==='artillery'||pat.lob){basicLob(s,p,c,i,d);return;}const lanes=basicLanes(c,p.angle),n=lanes.length;for(const [k,lane]of lanes.entries()){const a=lane.angle,extra={range:c.range,heal:c.classId==='healer'?c.heal*(pat.healPower||1)*(lane.weight||1)/n:0,speed:pat.speed||710,r:pat.r||7,pierce:!!pat.pierce,slow:pat.slow||0,pull:pat.pull||0,returning:!!pat.returning,curve:pat.curve?(k%2?-pat.curve:pat.curve):0,wave:pat.wave||0,waveFreq:pat.waveFreq||0,wavePhase:k%2?Math.PI:0,bounces:pat.bounces||0,split:pat.split||0,trail:!!pat.trail,shape:pat.shape,splash:pat.splash||0,wake:!!pat.wake,poison:p.inflictingPoison,color:skinOf(p.skin,p.fighter).color};const v={owner:p.id,originX:p.x-Math.sin(a)*lane.side,originY:p.y+Math.cos(a)*lane.side,angle:a,damage:d*(pat.power||1)*(lane.weight||1)/n,extra,delay:lane.delay,followOwner:!!pat.followOwner,followAim:!!pat.followAim,followGuide:lineAimed(c),aimOffset:a-p.angle,side:lane.side};if(v.delay){s.volleys??=[];s.volleys.push(v);}else releaseVolley(s,p,v);}}
 function releaseVolley(s,p,v){const guided=v.followGuide&&Number.isFinite(p.guideAngle),angle=guided?p.guideAngle+(v.aimOffset||0):v.followAim?p.angle+(v.aimOffset||0):v.angle,x=v.followOwner||guided?p.x-Math.sin(angle)*(v.side||0):v.originX,y=v.followOwner||guided?p.y+Math.cos(angle)*(v.side||0):v.originY;shot(s,p,angle,v.damage,v.extra);const q=s.shots.at(-1);q.x=x+Math.cos(angle)*25;q.y=y+Math.sin(angle)*25;q.startX=x;q.startY=y;}
 function resolveVolleys(s){for(const v of s.volleys||[]){v.delay-=DT;const p=s.players.find(p=>p.id===v.owner);if(!p?.alive){v.done=true;continue;}if(v.delay<=1e-8){releaseVolley(s,p,v);v.done=true;}}s.volleys=(s.volleys||[]).filter(v=>!v.done).slice(-80);}
+function identityStrikes(s,p,c,i,d=1){if(p.piloting)return null;const k=c.identityBasic,a=aimHeading(p,i),at=aimed(p,i,c.range),base={x:p.x,y:p.y,angle:a,r:c.range,damage:d,width:18,arc:.6,delay:0},v=o=>({...base,...o});
+ const structure=()=>activeStructures(s).filter(v=>v.owner===p.id&&dist(v,p)<=c.range).sort((x,y)=>dist(p,x)-dist(p,y))[0];
+ const beam=(q,damage)=>v({x:q.x,y:q.y,angle:Math.atan2(at.y-q.y,at.x-q.x),shape:'line',r:Math.min(c.range,dist(q,at)),width:18,delay:.18,damage});
+ if(k==='slipcut'){const q={...p};walk(s,q,Math.cos(a)*65,Math.sin(a)*65);return [v({shape:'cone',r:80,arc:.7,damage:d*.4}),v({x:q.x,y:q.y,shape:'cone',r:85,arc:.7,delay:.08,damage:d*.6})];}
+ if(k==='perch')return [v({x:at.x,y:at.y,shape:'circle',r:32,delay:.55})];
+ if(k==='circuit'){const q={...p},side=((p.identitySeq||0)+1)%2?1:-1;walk(s,q,-Math.sin(a)*side*48,Math.cos(a)*side*48);return basicStrikes(q,c,i,d);}
+ if(k==='heart')return [v({shape:'circle',delay:.12})];
+ if(k==='leech')return [v({shape:'cone',arc:.65})];
+ if(k==='shieldcast')return [v({shape:'cone',arc:.48,delay:.15})];
+ if(k==='backblast')return [v({shape:'cone',arc:.4,damage:d*.7}),v({shape:'cone',angle:a+Math.PI,arc:.55,damage:d*.3,delay:.12})];
+ if(k==='footing')return [v({x:at.x,y:at.y,shape:'circle',r:50,delay:.25})];
+ if(k==='conduit')return [beam(structure()||p,d)];
+ if(k==='masonry')return Array.from({length:3},(_,n)=>v({x:at.x-Math.sin(a)*(n-1)*65,y:at.y+Math.cos(a)*(n-1)*65,shape:'circle',r:40,damage:d/3,delay:.2+n*.18}));
+ if(k==='fulcrum'){const q=structure();return q?[beam(p,d*.5),beam(q,d*.5)]:[beam(p,d)];}
+ if(k==='inlay')return Array.from({length:3},(_,n)=>{const t=1-n/3;return v({x:p.x+(at.x-p.x)*t,y:p.y+(at.y-p.y)*t,shape:'circle',r:30,damage:d/3,delay:.16+n*.13});});
+ if(k==='crosscut')return [v({x:at.x,y:at.y,shape:'cross',r:85,width:18,delay:.32})];
+ if(k==='joinery'){const reverse=((p.identitySeq||0)+1)%2===0;return basicStrikes(p,c,{aimX:p.x+Math.cos(a+(reverse?Math.PI:0))*c.range,aimY:p.y+Math.sin(a+(reverse?Math.PI:0))*c.range},d);}
+ if(k==='packcut'){const q=ownSummons(s,p).sort((x,y)=>dist(p,x)-dist(p,y))[0];return q?[v({shape:'cone',r:130,damage:d*.5}),v({x:q.x,y:q.y,angle:Math.atan2(at.y-q.y,at.x-q.x),shape:'cone',r:110,damage:d*.5,delay:.12})]:[v({shape:'cone',r:130})];}
+ return null;
+}
+// Authored attacks use their own rules; no prefix or random-number kit generation.
+function identityAttack(s,p,c,i,d){const kind=c.identityBasic;if(!kind)return false;const a=p.angle,at=aimed(p,i,c.range),color=skinOf(p.skin,p.fighter).color;
+ const plans=identityStrikes(s,p,c,i,d);
+ if(plans&&kind!=='leech'){
+ if(kind==='slipcut')walk(s,p,Math.cos(a)*65,Math.sin(a)*65);
+ if(kind==='circuit'){const side=(p.identitySeq=(p.identitySeq||0)+1)%2?1:-1;walk(s,p,-Math.sin(a)*side*48,Math.cos(a)*side*48);}
+ if(kind==='joinery')p.identitySeq=(p.identitySeq||0)+1;
+ if(kind==='heart')for(const q of s.players)if(q.alive&&q.team===p.team&&dist(p,q)<=c.range&&clearLine(s,p,q))heal(s,p,q,c.heal);
+ if(kind==='shieldcast')for(const q of s.players)if(q.alive&&q.team===p.team&&q!==p&&strikeHit(plans[0],q)&&clearLine(s,p,q)){q.shield=Math.max(q.shield,1.2);heal(s,p,q,c.heal*.7);}
+ if(kind==='footing')for(const v of activeStructures(s))if(v.owner===p.id&&dist(v,at)<80)v.hp=Math.min(v.maxHP,v.hp+250*c.scale);
+ for(const v of plans)scheduleStrike(s,p,v);return true;
+ }
+ if(kind==='remote'){const mine=s.bombs.find(v=>v.owner===p.id&&v.identityRemote);if(mine){mine.endX=mine.x;mine.endY=mine.y;bombImpact(s,p,mine);s.bombs=s.bombs.filter(v=>v!==mine);}else{bomb(s,p,at.x,at.y,d,{r:70,duration:1.2,shape:'star'});s.bombs.at(-1).identityRemote=true;}return true;}
+ if(kind==='relay'){const origin=s.turrets.filter(v=>v.alive&&v.owner===p.id&&dist(v,p)<c.range).sort((x,y)=>dist(p,x)-dist(p,y))[0]||p;shot(s,p,Math.atan2(at.y-origin.y,at.x-origin.x),d,{range:c.range,pierce:true,r:8,speed:660,shape:'node'});const q=s.shots.at(-1);q.x=origin.x;q.y=origin.y;q.startX=origin.x;q.startY=origin.y;return true;}
+ if(kind==='leech'){const cone={...p,angle:a,shape:'cone',r:c.range,arc:.65};for(const q of combatTargets(s))if(q.alive&&q.team!==p.team&&strikeHit(cone,q)&&clearLine(s,p,q)){const dealt=damage(s,p,q,d,{poison:p.inflictingPoison});if(dealt>0)heal(s,p,p,Math.min(c.heal||d*.3,dealt*.3));}effect(s,'tankHit',p.x,p.y,{...cone,color,life:.3,max:.3});return true;}
+ if(kind==='rail'){arsenalAttack(s,p,c,i,d);return true;}
+ if(kind==='recall'){const blade=s.shots.find(q=>q.owner===p.id&&q.returning);if(blade){blade.returned=true;blade.hit=[];blade.range=Math.max(1,dist(blade,p));blade.dx=(p.x-blade.x)/blade.range;blade.dy=(p.y-blade.y)/blade.range;blade.baseAngle=Math.atan2(blade.dy,blade.dx);blade.startX=p.x;blade.startY=p.y;blade.travel=0;}else arsenalAttack(s,p,c,i,d);return true;}
+ if(kind==='recoil'){arsenalAttack(s,p,c,i,d);walk(s,p,-Math.cos(a)*55,-Math.sin(a)*55);return true;}
+ if(kind==='skewer'){arsenalAttack(s,p,c,i,d*.75);if(clearLine(s,p,at))field(s,p,at.x,at.y,{r:36,life:1,damage:d*.25,slow:.2});return true;}
+ if(kind==='repairshot'){const m=ownMech(s,p);if(m&&!m.occupiedBy&&dist(m,p)<=c.range&&dist(m,at)<65&&clearLine(s,p,m)){m.hp=Math.min(m.maxHP,m.hp+m.maxHP*.09);effect(s,'heal',m.x,m.y,{r:45,color,life:.3,max:.3});}else arsenalAttack(s,p,c,i,d);return true;}
+ if(kind==='prismatic'){basicLob(s,p,c,i,d);return true;}
+ return false;
+}
 function attack(s,p,i){if(p.mutation&&!p._mutationAttack){p._mutationAttack=true;try{return attack(s,p,i);}finally{delete p._mutationAttack;}}i=alignedAttackInput(p,i);const c=combatStats(p),pat=c.pattern;if(s.ball&&s.ball.owner===p.id){if(p.attackCD>0)return false;p.attackCD=.35;p.kickCD=.45;const a=Math.atan2(i.aimY-p.y,i.aimX-p.x);p.angle=a;Object.assign(s.ball,{owner:null,x:p.x+Math.cos(a)*(radius(p)+16),y:p.y+Math.sin(a)*(radius(p)+16),vx:Math.cos(a)*820,vy:Math.sin(a)*820});emit(s,'kick',{source:p.id});return true;}if(p.ammo<1||p.attackCD>0)return false;if(p.spawnGuard){p.invuln=0;p.spawnGuard=false;}const fullAmmo=p.ammo>=3-1e-6,wasCloaked=p.cloak>0;p.ammo-=1;p.attackCD=c.rate;p.lastAttack=s.time;p.reveal=1.3;p.cloak=0;p.angle=aimHeading(p,i);const mult=p.buff>0?(p.buffMult>1?p.buffMult:1.3):1;p.buff=0;p.buffMult=1;const mastery=fullAmmo&&p.pass?.firstshot?1+p.pass.firstshot:1;const d=c.damage*mult*mastery*(hasHyper(p)&&p.hyperTime>0?HYPER_DAMAGE:1);p.inflictingPoison=c.poison?{...c.poison,dps:c.poison.dps*c.scale*(hasHyper(p)&&p.hyperTime>0?HYPER_DAMAGE:1)}:null;
  if(p.trainer){shot(s,p,p.angle,c.damage*.35,{range:c.range,speed:420,r:8,heal:0,shape:'medical'});}
+ else if((!p.piloting&&identityAttack(s,p,c,i,d))){}
  else if(c.pattern.tankStyle){tankAttack(s,p,c,i,d);}
  else if(c.pattern.arsenal){arsenalAttack(s,p,c,i,d);}
  else if(base(p)==='rook'){for(const q of combatTargets(s))if(q.team!==p.team&&q.alive&&dist(p,q)<=c.range+radius(q)&&clearLine(s,p,q)){const a=Math.atan2(q.y-p.y,q.x-p.x),delta=Math.atan2(Math.sin(a-p.angle),Math.cos(a-p.angle));if(Math.abs(delta)<(pat.arc||.85)){const dealt=damage(s,p,q,d);if(dealt>0){if(pat.slow)q.slow=Math.max(q.slow,pat.slow);if(pat.push&&!q.turret)walk(s,q,Math.cos(a)*pat.push,Math.sin(a)*pat.push);}}}effect(s,'swing',p.x,p.y,{angle:p.angle,r:c.range,team:p.team,life:.22,max:.22});}
@@ -772,5 +827,5 @@ function step(s,commands={}){if(s.ended)return;s.tick++;for(const e of s.effects
 }
 function predict(s,p,raw){if(!p?.alive||s.phase!=='playing')return;const i=input(raw),c=combatStats(p);p.vx=i.x*speedOf(s,p,c);p.vy=i.y*speedOf(s,p,c);walk(s,p,p.vx*DT,p.vy*DT);p.run+=Math.hypot(p.vx,p.vy)*DT/50;p.angle=aimHeading(p,i);}
 function view(s,team){return {...s,companions:(s.companions||[]).map(v=>{const hidden=v.team!==team&&!s.players.some(p=>p.alive&&p.team===team&&canSee(s,p,v));const q={...v};delete q.nav;if(hidden){q.x=null;q.y=null;q.hidden=true;}return q;}),players:s.players.map(p=>{const hidden=p.alive&&p.team!==team&&!s.players.some(q=>q.team===team&&q.alive&&canSee(s,q,p));const q={...p};delete q.ai;delete q.previous;if(hidden){q.x=null;q.y=null;q.hidden=true;}return q;})};}
-return {duelLineupValid,SUMMONER_AUTO_CHARGE,lineAimed,aimHeading,alignedAttackInput,SKILLED_FIGHTERS,SKILLED_RARITY_TARGETS,ricochetPreview,basicStats,superStats,MUTATION_KEYS,mutationRoster,mutationPool,drawMutation,actorFighter,zonebreakTerrain,zonebreakWalls,zonebreakTick,zonebreakChannel,zonebreakObjective,gainBreak,SUM_ABILITIES,SUMMONER_FIGHTERS,ownSummons,issueCompanionOrder,spawnCompanions,summonerSuper,structureRect,NEW_CLASSES_FIGHTERS,combatStats,activeWater,structurePreview,canBuild,placeStructure,mechUtility,resetActor,basicBombPreviews,updateDoctrine,ROSTER_TARGET,EXPANSION_FIGHTERS,RARITY_TARGETS,TECHNIQUES,DOCTRINE_CONDITIONS,fightersByClass,basicPaths,ARSENAL_FORMS,basicLanes,basicStrikes,bombFootprint,basicBombTargets,NEW_FIGHTERS,TANK_FORMS,strikeHit,hasHyper,HYPER_DURATION,HYPER_SPEED,HYPER_RELOAD,HYPER_DAMAGE,gainCharge,activateHyper,applyPoison,turnAim,superRange,aimPoint,GEARS,GEAR_LEVELS,SKINS,skinOf,MODE_UNLOCKS,RANKED_MODES,MAPS_PER_MODE,MAP_KINDS,getMap,rotation,rankedDraw,teamOf,botLevelFor,lv,passiveOf,mapOf,VERSION,MAX_LEVEL,START_STAT_SCALE,DT,W,H,fighters,classes,rarities,GADGET_LEVELS,PASSIVE_LEVELS,modes,maps,fighter,mode,stats,loadout,input,create,step,move,predict,walk,activeWalls,breakWalls,deployTurret,segmentRect,clearLine,inBush,canSee,findPath,attack,gadget,superMove,damage,heal,aoe,view,reward,legacyXPForLevel,legacyLevelFromXP,clamp};
+return {identityStrikes,ROSTER_MIGRATION,duelLineupValid,SUMMONER_AUTO_CHARGE,lineAimed,aimHeading,alignedAttackInput,SKILLED_FIGHTERS,SKILLED_RARITY_TARGETS,ricochetPreview,basicStats,superStats,MUTATION_KEYS,mutationRoster,mutationPool,drawMutation,actorFighter,zonebreakTerrain,zonebreakWalls,zonebreakTick,zonebreakChannel,zonebreakObjective,gainBreak,SUM_ABILITIES,SUMMONER_FIGHTERS,ownSummons,issueCompanionOrder,spawnCompanions,summonerSuper,structureRect,NEW_CLASSES_FIGHTERS,combatStats,activeWater,structurePreview,canBuild,placeStructure,mechUtility,resetActor,basicBombPreviews,updateDoctrine,ROSTER_TARGET,EXPANSION_FIGHTERS,RARITY_TARGETS,TECHNIQUES,DOCTRINE_CONDITIONS,fightersByClass,basicPaths,ARSENAL_FORMS,basicLanes,basicStrikes,bombFootprint,basicBombTargets,NEW_FIGHTERS,TANK_FORMS,strikeHit,hasHyper,HYPER_DURATION,HYPER_SPEED,HYPER_RELOAD,HYPER_DAMAGE,gainCharge,activateHyper,applyPoison,turnAim,superRange,aimPoint,GEARS,GEAR_LEVELS,SKINS,skinOf,MODE_UNLOCKS,RANKED_MODES,MAPS_PER_MODE,MAP_KINDS,getMap,rotation,rankedDraw,teamOf,botLevelFor,lv,passiveOf,mapOf,VERSION,MAX_LEVEL,START_STAT_SCALE,DT,W,H,fighters,classes,rarities,GADGET_LEVELS,PASSIVE_LEVELS,modes,maps,fighter,mode,stats,loadout,input,create,step,move,predict,walk,activeWalls,breakWalls,deployTurret,segmentRect,clearLine,inBush,canSee,findPath,attack,gadget,superMove,damage,heal,aoe,view,reward,legacyXPForLevel,legacyLevelFromXP,clamp};
 });

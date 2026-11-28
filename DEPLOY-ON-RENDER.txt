@@ -1,82 +1,25 @@
-ZONEBREAK 1.6.8 — Three-fighter Duel
+ZONEBREAK 1.7.0 — Distinct roster and phone controls
 
-1. Extract this ZIP, then open the ZONEBREAK folder.
-2. On GitHub choose Add file > Upload files.
-3. Drag ALL the CONTENTS of ZONEBREAK onto that page TOGETHER, including the
-   test folder and vendor folder. Do not upload the ZIP. Do not move the files
-   from inside vendor/ws to the top level. Commit the upload.
-4. At GitHub's top level, package.json, package-lock.json, server.cjs, index.html,
-   test/ and vendor/ should be visible together.
-5. Render: use a Node Web Service and these exact settings:
-   Root Directory: LEAVE BLANK (do not type these words)
-   Build Command: npm ci --omit=dev
-   Start Command: npm start
-   Health Check Path: /health
-   Environment variable: NODE_VERSION = 24
-6. Save and choose Manual Deploy > Clear build cache & deploy.
+Update the same GitHub repository connected to your current Render service.
+Upload the CONTENTS of ZONEBREAK to the same folder as package.json.
+Include identities.js and touch.js along with every updated file.
+There is no public folder and no large sprite upload.
 
-If you upload the enclosing ZONEBREAK folder itself, rather than its contents,
-Root Directory must instead be ZONEBREAK (case-sensitive).
+Render Node service settings:
+Build Command: npm ci --omit=dev
+Start Command: npm start
+Health Check Path: /health
+Node version: 24
+Root Directory: leave blank when package.json is at repository root.
 
-The game's package.json is named zonebreak internally. vendor/ws/package.json
-is named ws. Both are intentional, separate files in different folders.
-Replace BOTH root package files in the same commit. Mixing the nested ws
-package.json with the root package-lock.json causes the EUSAGE dependency error.
+For Docker services, the included Dockerfile still uses npm ci --omit=dev
+and npm start. Docker Build Context Directory is . (a single dot).
+Commands do not belong in the Docker Build Context Directory field.
 
-Folder guide:
-  test/       optional automated checks; not needed to run the live game
-  vendor/ws/  required bundled multiplayer library; preserve its lib subfolder
-  .node-version  Node version hint; may be hidden on your computer
+Commit all updated files before deploying the latest commit.
+After deployment, /health should report version 1.7.0.
+Test scripts are inside test/. Verify locally with npm test.
 
-If .node-version does not upload, setting NODE_VERSION=24 in Render handles it.
-There is no folder named version in the package. Do not flatten vendor/ws/lib.
-
-This package includes the updated 1.6.8 gameplay and generated PLAY.html.
-
-ZONEBREAK MODE (unlocks at 750 trophy-road trophies)
-3v3. Hold the relay. First to 150 points, or the lead at three minutes, wins.
-Hold B at a console (75 Break energy). Hold V to preview the terrain change.
-Changes warn for 2 seconds, stay for 20, then warn for 2 before resetting safely.
-Architects interact faster and from farther away. All fighters can activate.
-Includes solo bots, friends rooms, matchmaking and ranked rotation.
-Existing 2,000 fighters and saved profiles are preserved.
-
-1.6.8 LOOTBOX REWARDS
-Mythic: 5% gadget/passive combined. Legendary: 8% combined plus 2% hypercharge.
-All level-eligible gadgets/passives on owned fighters share one equal-chance pool.
-Owned abilities stay in the pool; a duplicate gives 1,000 coins with no reroll.
-Random owned-fighter hypercharge at any level; duplicates give 2,500 coins.
-Early hypercharges stay saved and become usable at level 20.
-
-1.6.8 MUTATION MADNESS
-Unlock: 900 Trophy Road trophies plus five owned fighters. Duel and 3v3.
-Five wheel spins: speed, damage, health, super, attack. No repeated donor.
-Keep the build for the whole match. Knockout rounds, first team to FIVE wins.
-Equipped extras disabled only in this mode; Pilot/Summoner utility controls stay.
-Render settings remain unchanged.
-
-1.6.8
-100 Skilled fighters; all existing classes keep 200. 2,100 total.
-Finite-range all-wall ricochets and bursts fired from your live standing position.
-Ranked: selected fighter must be level 16+, plus the existing 1,000-road unlock.
-Summoners charge supers 50% faster. Render settings stay unchanged.
-
-1.6.8: Fighter facing and direct fire use the displayed guide heading.
-Thin-line burst follow-ups follow the current guide and launch position.
-Lobbed landing markers and held super controls keep their separate aiming rules.
-Render build/start/health settings are unchanged.
-
-1.6.8: Mutation Madness uses level 20 stats for all five donors, including bots.
-Only owned fighters enter the wheel. Saved upgrade levels remain unchanged.
-
-1.6.8: Mutation Madness resets the full owned-fighter wheel before EVERY round.
-Five unique donors within a round; previous-round donors can appear again.
-Level 20 stats, Duel/3v3 and first-to-five rules remain.
-
-All Summoners auto-charge supers at 5 points/sec (20 seconds from empty),
-on top of their combat charging. Passive charge does not fill hypercharge.
-
-1.6.8: Pick three different owned fighters for regular Duel.
-Only the defeated side sends out its next fighter; eliminate all three to win.
-Super/hyper meter amounts carry exactly. Pilots receive no free full super.
-Mutation Madness Duel is unchanged. Render settings stay the same.
+This release has 88 active fighters, eight per class. Old prefixed variants
+are retired, with one-time saved-progress migration and retained records.
+New fighters will be added carefully, about one or two per ten updates.
