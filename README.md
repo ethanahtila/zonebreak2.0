@@ -1,4 +1,4 @@
-# ZONEBREAK 1.7.4 — Ranked Bans
+# ZONEBREAK 1.7.5 — Roster Views
 
 The active roster is now **88 fighters: eight per class**. Repeated prefix variants are no longer selectable. Every fighter has a unique one-word name. Existing shared simulation primitives are reused, while the selected designs have different attack rules and complete kits. `identities.js` is the explicit active roster; `FIGHTERS.md` describes every kit.
 
@@ -30,7 +30,7 @@ Existing saves migrate once. Retired fighters map to an active fighter in their 
 
 ## Roster policy
 
-Prioritize distinct, tested designs. Add approximately one or two new fighters per ten future updates, rather than generating hundreds of variants. The old generation definitions remain as migration compatibility data; only `identities.js` controls what can be selected or recruited.
+Prioritize distinct, tested designs. Add approximately one or two new fighters when the minor version changes (for example, 1.7.x to 1.8.0). Patch releases do not count toward this cadence. The old generation definitions remain as migration compatibility data; only `identities.js` controls what can be selected or recruited.
 
 ## Verification
 
@@ -38,7 +38,7 @@ Prioritize distinct, tested designs. Add approximately one or two new fighters p
 
 Touch gestures are covered with DOM/pointer-event simulation. A physical Android/iPhone device test is recommended before publishing to an app store.
 
-## 1.7.4 Ranked flow
+## 1.7.5 Ranked flow
 
 Ranked requires 1,000 road trophies and an owned fighter for entry. Six seats form two teams of three. Bots may fill after 2:30. All players see shared mode/map wheels and a full-map preview before selecting.
 
@@ -56,7 +56,7 @@ Swap requests expire and are invalidated by changed picks or completed swaps. Cr
 
 MY RANK remains a dedicated menu tab showing rank, division, points, a progress bar and the next division or rank.
 
-## 1.7.4 Mobile performance
+## 1.7.5 Mobile performance
 
 - Phone canvas density is capped at one physical pixel per CSS pixel instead of up to two in each dimension.
 - Phone terrain buffers use half resolution in each dimension and retain at most two maps.
@@ -74,3 +74,9 @@ Open **RANKED ROAD** in the menu, use the link in **MY RANK**, or follow **VIEW 
 The existing reward rules are retained: each Ranked win earns 100 Ranked XP, every 300 XP awards a milestone, and coins, credits and starting-Epic lootboxes appear along the road. Ranked losses and ordinary matches do not add Ranked Road XP. Rewards are credited automatically. Existing Ranked XP and collected milestones are preserved; opening the road reconciles any earned, uncredited milestones once. Reopening, paging and reloading cannot duplicate rewards.
 
 Rank points and the existing division display remain available in MY RANK. This update does not add a paid pass or reset saved progression.
+
+## Roster views and fighter releases
+
+Class sorting groups the complete roster into labeled class sections. Class buttons jump to a section. Power level, trophies and rarity show one combined roster across all classes, with global search and rarity filtering. Paging keeps the menu lightweight. Saved sort preferences persist.
+
+Fighter additions follow minor-version changes such as 1.7.x to 1.8.0, not patch changes such as 1.7.4 to 1.7.5. Future minor releases may add one or two carefully distinct fighters. This patch adds none.
