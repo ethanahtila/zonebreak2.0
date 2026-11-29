@@ -1,4 +1,4 @@
-# ZONEBREAK 1.7.3 — Fighter catalogue
+# ZONEBREAK 1.7.4 — Fighter catalogue
 
 88 active fighters, eight in each class. Names are one word. Grey is the default color. Class labels are menu groups, never part of a fighter’s displayed name.
 

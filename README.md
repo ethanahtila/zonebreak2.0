@@ -1,4 +1,4 @@
-# ZONEBREAK 1.7.3 — Visible Ranked Road
+# ZONEBREAK 1.7.4 — Ranked Bans
 
 The active roster is now **88 fighters: eight per class**. Repeated prefix variants are no longer selectable. Every fighter has a unique one-word name. Existing shared simulation primitives are reused, while the selected designs have different attack rules and complete kits. `identities.js` is the explicit active roster; `FIGHTERS.md` describes every kit.
 
@@ -38,11 +38,13 @@ Prioritize distinct, tested designs. Add approximately one or two new fighters p
 
 Touch gestures are covered with DOM/pointer-event simulation. A physical Android/iPhone device test is recommended before publishing to an app store.
 
-## 1.7.3 Ranked flow
+## 1.7.4 Ranked flow
 
 Ranked requires 1,000 road trophies and an owned fighter for entry. Six seats form two teams of three. Bots may fill after 2:30. All players see shared mode/map wheels and a full-map preview before selecting.
 
-Below Mythic, fighter selection has one shared **15-second** timer. Teammates see highlighted choices; opposing choices stay hidden during selection. Teammates must confirm different fighters. At Mythic and above, a coin flip chooses the starting side. The team sequence is one starting-side pick, two other-side picks, then one starting, one other, and one starting. **Each pick gets 15 seconds**; all six fighters must differ. Unpicked teammates can exchange their order slots by request and acceptance. This never resets the current pick timer.
+Diamond and above have one confirmed ban per student before fighter selection. Diamond and Mythic share a 20-second ban clock; Platinum and above alternate teams with 20 seconds per ban and no duplicate bans. Highlight then confirm to ban; unconfirmed human bans expire without applying. Confirmed bans exclude a fighter for both teams for the match. A ban cannot strand the room without a valid owned lineup.
+
+Below Mythic, fighter selection has one shared **20-second** timer. Teammates see highlighted choices; opposing choices stay hidden during selection. Teammates must confirm different fighters. At Mythic and above, a coin flip chooses the starting side. The team sequence is one starting-side pick, two other-side picks, then one starting, one other, and one starting. **Each pick gets 20 seconds**; all six fighters must differ. Unpicked teammates can exchange their order slots by request and acceptance. This never resets the current pick timer.
 
 A highlighted, valid fighter auto-confirms at timeout. Without one, the game randomly chooses an available, owned fighter at **level 16 or above**. It never assigns an unowned or under-level fighter to a human. If no eligible fallback exists, that player returns to the menu and their seat becomes a bot. No purchases or upgrades are granted by this fallback.
 
@@ -54,7 +56,7 @@ Swap requests expire and are invalidated by changed picks or completed swaps. Cr
 
 MY RANK remains a dedicated menu tab showing rank, division, points, a progress bar and the next division or rank.
 
-## 1.7.3 Mobile performance
+## 1.7.4 Mobile performance
 
 - Phone canvas density is capped at one physical pixel per CSS pixel instead of up to two in each dimension.
 - Phone terrain buffers use half resolution in each dimension and retain at most two maps.
