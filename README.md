@@ -1,4 +1,4 @@
-# ZONEBREAK 1.7.0 — Distinct roster and phone controls
+# ZONEBREAK 1.7.2 — Ranked build editing and teammate swaps
 
 The active roster is now **88 fighters: eight per class**. Repeated prefix variants are no longer selectable. Every fighter has a unique one-word name. Existing shared simulation primitives are reused, while the selected designs have different attack rules and complete kits. `identities.js` is the explicit active roster; `FIGHTERS.md` describes every kit.
 
@@ -37,3 +37,30 @@ Prioritize distinct, tested designs. Add approximately one or two new fighters p
 `npm test` runs the current roster, migration, touch, Duel, Mutation Madness, aim, Summoner charging, Hypercharge, lootbox, Zonebreak and live WebSocket/Render regressions. Superseded tests that required retired fighters and old roster counts have been replaced by the current roster checks.
 
 Touch gestures are covered with DOM/pointer-event simulation. A physical Android/iPhone device test is recommended before publishing to an app store.
+
+## 1.7.2 Ranked flow
+
+Ranked requires 1,000 road trophies and an owned fighter for entry. Six seats form two teams of three. Bots may fill after 2:30. All players see shared mode/map wheels and a full-map preview before selecting.
+
+Below Mythic, fighter selection has one shared **15-second** timer. Teammates see highlighted choices; opposing choices stay hidden during selection. Teammates must confirm different fighters. At Mythic and above, a coin flip chooses the starting side. The team sequence is one starting-side pick, two other-side picks, then one starting, one other, and one starting. **Each pick gets 15 seconds**; all six fighters must differ. Unpicked teammates can exchange their order slots by request and acceptance. This never resets the current pick timer.
+
+A highlighted, valid fighter auto-confirms at timeout. Without one, the game randomly chooses an available, owned fighter at **level 16 or above**. It never assigns an unowned or under-level fighter to a human. If no eligible fallback exists, that player returns to the menu and their seat becomes a bot. No purchases or upgrades are granted by this fallback.
+
+Confirmation reserves a fighter. It does not freeze the build. The left sidebar displays your selected fighter and your purchased, level-eligible gadgets and passives. You may edit these while others select and throughout the final review, until the match launches. Preferences are saved locally. Build ownership/levels are snapshotted for the draft; editing a slot cannot grant a new purchase or level.
+
+When all six fighters are confirmed, selection ends early and a **10-second final lineup review** begins. Your team is on the left; the opponents are on the right, with both lineups revealed. Players can mark ready to launch sooner, keep editing builds, or request a teammate fighter swap. Both players must consent and each must own the fighter they receive at level 16 or higher. Each receives **their own level, purchased options, build and cosmetic**, never the teammate’s copy. For example, a level-20 Sprig player trading with a level-16 Flint player can both finish on level-20 fighters if each owns the received fighter at level 20. Editing a ready build or accepting a fighter swap clears the affected readiness.
+
+Swap requests expire and are invalidated by changed picks or completed swaps. Cross-team swaps, unowned abilities, low-level received fighters and late responses are rejected on the server. Queued build metadata is compact and sent once, outside gameplay snapshots.
+
+MY RANK remains a dedicated menu tab showing rank, division, points, a progress bar and the next division or rank.
+
+## 1.7.2 Mobile performance
+
+- Phone canvas density is capped at one physical pixel per CSS pixel instead of up to two in each dimension.
+- Phone terrain buffers use half resolution in each dimension and retain at most two maps.
+- Repeated HUD rebuilding is throttled, and hidden mobile teammate rows are not rebuilt. Critical state changes update immediately.
+- Mobile local bots refresh decisions at 10 Hz while movement and combat remain at 30 Hz.
+- Online clients negotiate delta snapshots, with full resynchronization every two seconds and on request. A 20-second six-bot test reduced snapshot payload bytes by approximately 73%; results vary with combat activity. The reconstructed state is checked against full snapshots.
+- Server snapshots are shared per team, and congested sockets skip obsolete state updates rather than accumulating a long queue.
+
+These reduce client and network work. Physical-phone testing and live connection latency remain separate from the automated checks.

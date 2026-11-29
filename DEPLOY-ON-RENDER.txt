@@ -1,8 +1,9 @@
-ZONEBREAK 1.7.0 — Distinct roster and phone controls
+ZONEBREAK 1.7.2 — Ranked timers, build editing and teammate swaps
 
 Update the same GitHub repository connected to your current Render service.
 Upload the CONTENTS of ZONEBREAK to the same folder as package.json.
-Include identities.js and touch.js along with every updated file.
+Include identities.js, touch.js, ranked.js, netcodec.js and draft-ui.js
+along with every updated file.
 There is no public folder and no large sprite upload.
 
 Render Node service settings:
@@ -17,9 +18,15 @@ and npm start. Docker Build Context Directory is . (a single dot).
 Commands do not belong in the Docker Build Context Directory field.
 
 Commit all updated files before deploying the latest commit.
-After deployment, /health should report version 1.7.0.
+After deployment, /health should report version 1.7.2.
 Test scripts are inside test/. Verify locally with npm test.
 
 This release has 88 active fighters, eight per class. Old prefixed variants
 are retired, with one-time saved-progress migration and retained records.
 New fighters will be added carefully, about one or two per ten updates.
+
+1.7.2: Shared 15-second picks below Mythic; 15 seconds per Mythic pick.
+A 10-second final review supports mutual fighter swaps using each player's
+own received fighter (minimum level 16), and builds stay editable until launch.
+Upload ALL updated files, especially ranked.js, draft-ui.js, app.js,
+server.cjs, index.html and style.css. No new deployment settings are needed.

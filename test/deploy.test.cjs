@@ -27,7 +27,7 @@ test('production start command serves health, all browser assets and a live mult
  const base='http://127.0.0.1:'+port,until=async fn=>{const end=Date.now()+5000;while(!await fn()){if(Date.now()>end)throw Error('Startup/WS timeout: '+output);await new Promise(r=>setTimeout(r,15));}};
  await until(async()=>{try{return (await fetch(base+'/health')).ok;}catch{return false;}});
  const health=await(await fetch(base+'/health')).json();assert.equal(health.ok,true);assert.equal(health.version,Z.VERSION);
- for(const asset of ['/','/index.html','/core.js','/economy.js','/expansion.js','/roster.js','/render.js','/identities.js','/touch.js','/app.js','/style.css','/PLAY.html'])assert.equal((await fetch(base+asset)).status,200,asset);
+ for(const asset of ['/','/index.html','/core.js','/economy.js','/expansion.js','/roster.js','/render.js','/identities.js','/touch.js','/ranked.js','/netcodec.js','/draft-ui.js','/app.js','/style.css','/PLAY.html'])assert.equal((await fetch(base+asset)).status,200,asset);
  const html=await(await fetch(base+'/PLAY.html')).text();assert(!/<script src=/.test(html));assert(!/<link rel="stylesheet"/.test(html));
  assert.equal((await fetch(base+'/server.cjs')).status,404);
  async function connect(name){const ws=new WS(base.replace('http:','ws:')+'/play',{origin:base}),messages=[];clients.push(ws);ws.on('message',b=>messages.push(JSON.parse(b)));await once(ws,'open');await until(()=>messages.some(m=>m.type==='welcome'));ws.send(JSON.stringify({type:'hello',version:Z.VERSION,name,fighter:'jolt',level:1}));return {ws,messages,send:m=>ws.send(JSON.stringify(m))};}
