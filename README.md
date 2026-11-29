@@ -1,4 +1,4 @@
-# ZONEBREAK 1.7.2 — Ranked build editing and teammate swaps
+# ZONEBREAK 1.7.3 — Visible Ranked Road
 
 The active roster is now **88 fighters: eight per class**. Repeated prefix variants are no longer selectable. Every fighter has a unique one-word name. Existing shared simulation primitives are reused, while the selected designs have different attack rules and complete kits. `identities.js` is the explicit active roster; `FIGHTERS.md` describes every kit.
 
@@ -38,7 +38,7 @@ Prioritize distinct, tested designs. Add approximately one or two new fighters p
 
 Touch gestures are covered with DOM/pointer-event simulation. A physical Android/iPhone device test is recommended before publishing to an app store.
 
-## 1.7.2 Ranked flow
+## 1.7.3 Ranked flow
 
 Ranked requires 1,000 road trophies and an owned fighter for entry. Six seats form two teams of three. Bots may fill after 2:30. All players see shared mode/map wheels and a full-map preview before selecting.
 
@@ -54,7 +54,7 @@ Swap requests expire and are invalidated by changed picks or completed swaps. Cr
 
 MY RANK remains a dedicated menu tab showing rank, division, points, a progress bar and the next division or rank.
 
-## 1.7.2 Mobile performance
+## 1.7.3 Mobile performance
 
 - Phone canvas density is capped at one physical pixel per CSS pixel instead of up to two in each dimension.
 - Phone terrain buffers use half resolution in each dimension and retain at most two maps.
@@ -64,3 +64,11 @@ MY RANK remains a dedicated menu tab showing rank, division, points, a progress 
 - Server snapshots are shared per team, and congested sockets skip obsolete state updates rather than accumulating a long queue.
 
 These reduce client and network work. Physical-phone testing and live connection latency remain separate from the automated checks.
+
+## Visible Ranked Road
+
+Open **RANKED ROAD** in the menu, use the link in **MY RANK**, or follow **VIEW RANKED ROAD** from a Ranked result. The road shows an actual connected reward timeline: collected rewards, your next reward, locked future milestones, total XP and progress to the next milestone. Browse earlier/later milestones or press MY PROGRESS to return to your current position. Only 20 milestone cards render at a time, including on phones.
+
+The existing reward rules are retained: each Ranked win earns 100 Ranked XP, every 300 XP awards a milestone, and coins, credits and starting-Epic lootboxes appear along the road. Ranked losses and ordinary matches do not add Ranked Road XP. Rewards are credited automatically. Existing Ranked XP and collected milestones are preserved; opening the road reconciles any earned, uncredited milestones once. Reopening, paging and reloading cannot duplicate rewards.
+
+Rank points and the existing division display remain available in MY RANK. This update does not add a paid pass or reset saved progression.
