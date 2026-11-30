@@ -1,6 +1,6 @@
 {
   "name": "zonebreak",
-  "version": "1.7.5",
+  "version": "1.7.7",
   "private": true,
   "description": "A compact original top-down team arena game.",
   "engines": {
@@ -8,6 +8,6 @@
   },
   "scripts": {
     "start": "node server.cjs",
-    "test": "node --test test/distinct-roster.test.cjs test/touch.test.cjs test/duel-lineup.test.cjs test/summoner-auto.test.cjs test/guide-alignment.test.cjs test/mutation.test.cjs test/zonebreak.test.cjs test/aim-controls.test.cjs test/artillery-friends.test.cjs test/hyper-purchase.test.cjs test/loot-abilities.test.cjs test/deploy.test.cjs test/ranked-draft.test.cjs test/mobile-performance.test.cjs test/draft-builds.test.cjs test/ranked-road.test.cjs test/ranked-bans.test.cjs test/roster-views.test.cjs"
+    "test": "node --test test/distinct-roster.test.cjs test/touch.test.cjs test/duel-lineup.test.cjs test/summoner-auto.test.cjs test/guide-alignment.test.cjs test/mutation.test.cjs test/zonebreak.test.cjs test/aim-controls.test.cjs test/artillery-friends.test.cjs test/hyper-purchase.test.cjs test/loot-abilities.test.cjs test/deploy.test.cjs test/ranked-draft.test.cjs test/mobile-performance.test.cjs test/draft-builds.test.cjs test/ranked-road.test.cjs test/ranked-bans.test.cjs test/roster-views.test.cjs test/progression-gates.test.cjs test/quads.test.cjs"
   }
 }

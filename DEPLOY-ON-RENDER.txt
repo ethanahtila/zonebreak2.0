@@ -1,4 +1,4 @@
-ZONEBREAK 1.7.5 — Roster Views
+ZONEBREAK 1.7.7 — Quad Attack Themes
 
 Update the same GitHub repository connected to your current Render service.
 Upload the CONTENTS of ZONEBREAK to the same folder as package.json.
@@ -18,27 +18,35 @@ and npm start. Docker Build Context Directory is . (a single dot).
 Commands do not belong in the Docker Build Context Directory field.
 
 Commit all updated files before deploying the latest commit.
-After deployment, /health should report version 1.7.5.
+After deployment, /health should report version 1.7.7.
 Test scripts are inside test/. Verify locally with npm test.
 
 This release has 88 active fighters, eight per class. Old prefixed variants
 are retired, with one-time saved-progress migration and retained records.
-New fighters will be added carefully, about one or two when the minor version changes (for example, 1.7.x to 1.8.0), not per ten patches.
+New fighters will be added carefully, about one or two at major releases such as 1.x.x to 2.0.0.
 
-1.7.5: Shared 20-second picks below Mythic; 20 seconds per Mythic pick.
+1.7.7: Shared 20-second picks below Mythic; 20 seconds per Mythic pick.
 A 10-second final review supports mutual fighter swaps using each player's
 own received fighter (minimum level 16), and builds stay editable until launch.
 Upload ALL updated files, especially ranked.js, draft-ui.js, app.js,
 server.cjs, index.html and style.css. No new deployment settings are needed.
 
-1.7.5: RANKED ROAD is now a menu button with a visible reward timeline,
+1.7.7: RANKED ROAD is now a menu button with a visible reward timeline,
 claimed/next/future milestones and XP progress. It is also linked from
 MY RANK and Ranked results. Existing XP and earned rewards are retained.
 Upload all extracted files to the existing repository. Render settings stay the same.
 
-1.7.5: Confirmed Diamond+ bans before picks. Shared 20s bans at Diamond/Mythic;
+1.7.7: Confirmed Diamond+ bans before picks. Shared 20s bans at Diamond/Mythic;
 alternating unique bans at Platinum+. Mythic+ fighter turns are unchanged.
 Unconfirmed human bans expire without applying. All pick clocks are 20s.
 
-1.7.5: Class sections or a combined power/trophy/rarity roster.
-New fighters follow minor-version changes (1.7.x -> 1.8.0), not patches.
+1.7.7: Class sections or a combined power/trophy/rarity roster.
+New fighters follow major releases (1.x.x -> 2.0.0), not minor versions or patches.
+
+1.7.7: New-map claims give 25 coins instead of trophies. Diamond requires
+3 max-level fighters; Mythic 6; Platinum 9; Legendary and above 12.
+Super Powers is documented as a future feature and is not enabled.
+
+1.7.7: 22 fixed quads, with shared cosmetic attack motifs. Include quads.js.
+Quad names and membership are not shown in the fighter menu.
+Super Powers machines and Bling remain planned, not active.
