@@ -1,4 +1,4 @@
-# ZONEBREAK 1.8.1 interface
+# ZONEBREAK 1.8.2 interface
 
 The requested reference uses a central selected fighter, side navigation, progression shortcuts and an event selector beside the main Play action. This update adopts that arrangement with ZONEBREAK's existing vector art, original colors and existing game rules. It does not include Brawl Stars assets or import its economy, unlock requirements or matchmaking rules.
 
@@ -16,7 +16,7 @@ The requested reference uses a central selected fighter, side navigation, progre
 | Settings/help | Sound, profile preferences and existing control instructions |
 | Play | Existing practice start, online queue, ranked queue or room creation for the selected play type |
 
-No decorative buttons are added for unimplemented clubs, chat, machines or news feeds. Quad names and membership stay out of the fighter menu. Zones now buy player icons; Super Powers machines remain inactive.
+No decorative buttons are added for unimplemented clubs, chat, machines or news feeds. Quad names and membership stay out of the fighter menu. Zones buy player icons and Foundations powers. Shop has a SUPER POWERS tab.
 
 ## Phone behavior
 
@@ -59,3 +59,10 @@ or dragging does not fire; releasing queues one attack, then hides the guide.
 Super previews remain visible while aiming Super. Cancellation/blur/menu resets
 never count as releases. Artillery distance control and the two-stick layout
 remain. Desktop aiming and firing are unchanged.
+
+
+## Foundations machine
+
+Shop → SUPER POWERS shows the four fixed fighters, remaining outcome odds, all
+36 effects and ownership. A labeled 1,000-Zone spin saves before revealing the
+actual result. Fighter builds show matching owned powers without quad labels.

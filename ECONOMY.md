@@ -1,3 +1,17 @@
+# Current additions — 1.8.2
+
+Trophy Road spacing: 25 through 5,000, then 50 through 10,000, then 100 through
+20,000, then 200 through 1,000,000. The road has 5,300 stops. Five Zones at 200
+and each +1,000 thereafter. Existing old-road rewards are retained; passed
+Zone stops backfill once. Other Zone income is unchanged.
+
+Foundations costs 1,000 Zones per random permanent Super Power. The pool is all
+remaining unowned outcomes for Abutment, Brickwork, Cobble and Dovetail (36 in
+total), including locked fighters/base abilities. No duplicates, no spending
+after completion, no base-unlock bypass. See FOUNDATIONS.md.
+
+---
+
 # Current additions — 1.8.0
 
 Zones: 2 per win for the first five wins per Eastern day, plus 5 for duplicate
@@ -15,8 +29,7 @@ stay below 50. Free quests grant 100 pass XP alongside their coins. Paid quests
 keep their XP. Match XP stays 40 for wins and 20 otherwise. Existing XP, paid
 claims and ownership survive migration; free rewards backfill once.
 
-These balances remain browser-local, as before. Machines/Super Powers are not
-active. See README.md for deployment and the full current feature description.
+These balances remain browser-local, as before. Only Foundations is now active; other machines remain future features. See README.md for deployment and the full current feature description.
 Older sections below are historical and do not supersede current behavior.
 
 ---

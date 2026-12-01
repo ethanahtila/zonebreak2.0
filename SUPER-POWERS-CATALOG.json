@@ -1,5 +1,5 @@
 {
-  "status": "design-only-not-active",
+  "status": "partially-released-foundations",
   "version": "proposal-1",
   "powerCount": 792,
   "loadoutModel": "one equipped gadget power, one equipped passive power, one active-hypercharge basic power",
@@ -7405,6 +7405,14 @@
     "costPerPower": 1000,
     "earningDifficulty": "hard",
     "releaseOrder": "quad ranking 22 down to 1",
-    "enabled": false
-  }
+    "enabled": true,
+    "enabledMachines": [
+      "foundations"
+    ],
+    "duplicates": "draw-from-remaining-unowned"
+  },
+  "activePowerCount": 36,
+  "releasedMachines": [
+    "foundations"
+  ]
 }

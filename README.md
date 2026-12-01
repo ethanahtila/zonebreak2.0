@@ -1,4 +1,13 @@
-# ZONEBREAK 1.8.1 — Mobile release-to-attack
+# ZONEBREAK 1.8.2 — Foundations and Trophy Road
+
+**Current release:** Trophy Road now grants 5 Zones at 200 and every +1,000
+trophies, with 50-trophy stops after 5,000, 100 after 10,000 and 200 after
+20,000. Old claimed rewards are retained and passed Zone stops backfill once.
+Shop → Super Powers opens **Foundations**, the first 36-power machine, at
+1,000 Zones per permanent nonduplicate unlock. See FOUNDATIONS.md for effects,
+activation requirements, save migration and implementation details. Only this
+machine is released; the remaining 756 proposed powers are not active.
+
 
 The active roster is now **88 fighters: eight per class**. Repeated prefix variants are no longer selectable. Every fighter has a unique one-word name. Existing shared simulation primitives are reused, while the selected designs have different attack rules and complete kits. `identities.js` is the explicit active roster; `FIGHTERS.md` describes every kit.
 
@@ -14,7 +23,7 @@ Requires Node.js 24. No external npm dependencies are needed; WebSockets are ven
 - Local address: `http://localhost:3000`
 - Verification: `npm test`
 
-Upload **all contents of this folder** to the repository root, including `icons.js`, `currency-art.js`, `identities.js` and `touch.js`. There is no public folder. Keep the existing Render service. The provided `render.yaml` keeps its existing Node configuration. Do not enter shell commands into Docker context or Root Directory fields.
+Upload **all contents of this folder** to the repository root, including `powers.js`, `icons.js`, `currency-art.js`, `identities.js` and `touch.js`. There is no public folder. Keep the existing Render service. The provided `render.yaml` keeps its existing Node configuration. Do not enter shell commands into Docker context or Root Directory fields.
 
 `node build.cjs` regenerates `PLAY.html`, the self-contained offline practice build. Multiplayer needs the running Node server.
 
@@ -87,15 +96,15 @@ Claiming an eligible new map rotation gives 25 coins once per rotation, with no 
 
 Diamond requires three owned level-20 fighters; Mythic six; Platinum nine; Legendary, Masters and Pro twelve. Requirements apply to entering the rank and queueing there, without changing the selected fighter’s own eligibility rules. A win that would cross a locked threshold stops one point below it; Ranked XP and other match rewards still apply. Once the requirement is met, a later win can promote normally. Existing ranks and fighter levels are retained. These checks use the game’s existing browser profile and its compact server roster snapshot, not server-authenticated accounts.
 
-Super Powers are a future design only: see SUPER-POWERS-DESIGN.md. No Super Powers wheels or combat boosts are enabled in this release. Zones are active for profile icons.
+Super Powers are a future design only: see SUPER-POWERS-DESIGN.md. Foundations now supplies its first Super Power upgrades. Zones also remain active for profile icons.
 
 ## Quads
 
-The existing 88 fighters now belong to 22 fixed quads, recorded in quads.js and QUADS.md. Quad members share a lightweight vector attack motif while keeping their distinct mechanics, stats, colors and class. Main projectile and lob art retains its own shape; a small thematic trail mark ties the quad together. Instant and close attacks also display the motif at the weapon. Quad names and membership are deliberately absent from the fighter menu. Super Powers and machines remain future features. Zones are now earned for player icons. Upload quads.js with the other updated files.
+The existing 88 fighters now belong to 22 fixed quads, recorded in quads.js and QUADS.md. Quad members share a lightweight vector attack motif while keeping their distinct mechanics, stats, colors and class. Main projectile and lob art retains its own shape; a small thematic trail mark ties the quad together. Instant and close attacks also display the motif at the weapon. Quad names and membership are deliberately absent from the fighter menu. Foundations is the first released machine; the remaining machines are future features. Zones buy icons and machine unlocks. Upload quads.js with the other updated files.
 
 ## Authored future Super Powers
 
-SUPER-POWERS-CATALOG.md and its matching JSON contain all 792 proposed powers, with one unique effect for every gadget/passive slot and one hypercharge basic upgrade per fighter. QUAD-RANKING.md ranks projected quad strength using those designs. These are inactive design files; the proposed Super Powers remain inactive in 1.8.0.
+SUPER-POWERS-CATALOG.md and its matching JSON contain all 792 proposed powers, with one unique effect for every gadget/passive slot and one hypercharge basic upgrade per fighter. QUAD-RANKING.md ranks projected quad strength using those designs. These are inactive design files; 36 Foundations powers are active in 1.8.2; the other 756 remain proposals.
 
 ## Damage numbers and match statistics
 
@@ -151,8 +160,8 @@ a static preview. It does not simulate a match or send extra network packets.
 
 Profiles, currencies and ownership use the existing browser-local save. They
 are not newly server-authenticated or cross-device accounts. Keep the same site
-origin and browser storage to retain them. Super Powers machines are inactive;
-the future planned machine price remains 1,000 Zones and release order 22 → 1.
+origin and browser storage to retain them. Foundations is released at 1,000 Zones per power; later machines retain
+the planned release order 22 → 1.
 There are no new fighters in this release.
 
 

@@ -1,3 +1,8 @@
+> 1.8.2 status: Foundations is released with 36 powers. The other 756 remain
+> proposals. The full catalog below records original designs; powers.js is the
+> active source. Brickwork G1 uses shorter recovery instead of shorter warnings.
+> See FOUNDATIONS.md for current eligibility, no-duplicate draws and migration.
+
 # ZONEBREAK — individual Super Power designs
 
 These are authored proposals, not active game features. All 88 fighters have four gadget powers, four passive powers and one hypercharge power: 792 total, 36 in each fixed quad machine. No fighters are added. Quad names and members remain absent from the fighter menu.

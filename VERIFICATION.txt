@@ -1,17 +1,29 @@
-ZONEBREAK 1.8.1 verification — December 1, 2026
+ZONEBREAK 1.8.2 verification — December 1, 2026
 
-npm ci --omit=dev: passed, synchronized package and lockfile versions.
-node build.cjs: passed; PLAY.html fully embeds client assets, about 701 KiB.
-npm test: 192 passed, 0 failed.
+npm ci --omit=dev: passed; package/lockfile versions synchronized.
+node build.cjs: passed; self-contained PLAY.html, approximately 739 KiB.
+npm test: 280 passed, 0 failed.
+All modified JavaScript parses successfully.
 
-New controls coverage: holding/dragging aims without firing; release fires once;
-final release position is used; subsequent aim cannot redirect a queued shot;
-idle and released guides hide; movement remains independent; artillery distance
-control remains; Super casts only on release; cancellation/lost capture/blur
-clear held and queued actions; desktop guide and hold-to-fire remain.
-A real WebSocket match verifies a release shot survives a following idle input
-packet arriving before the server tick. Existing deployment, multiplayer,
-progression, profile, pass, roster, draft and mobile performance tests pass.
+Trophy Road: exhaustive 5,300-stop boundary/inverse checks through 1,000,000;
+Zones milestones and unchanged unlocks/Legendary stops; legacy migration at
+all spacing thresholds; one-time Zone backfill; stable retained reward IDs;
+no repeat grants after reload or trophy loss; correct UI positions and art.
 
-Browser UI checks use the real client with a DOM/canvas fixture. Public Render
-deployment and physical-device touch feel have not been verified here.
+Foundations: all 36 definitions and authored behavior, real simulation gadget
+hooks for all four fighters, four distinct H follow-ups, no duplicate draws,
+transaction replay, completion/insufficient funds, save rollback, base ability
+requirements, Mutation disablement, extra-damage caps/no recursive charge,
+transient resets, pure previews, numeric shields and strongest speed effects.
+Dovetail's explicit-guide forward/backward alternation is verified.
+
+Real WebSocket match: both players retain powered builds; server creates
+powered attacks and sends compact snapshots without per-attack budget history.
+Ranked ownership masks round-trip all nine powers for each Foundations fighter.
+Powered bot matches finish with finite actor positions and bounded strikes.
+Production startup, /health version, /powers.js and all assets pass.
+Existing mobile-release controls, roster, combat, pass, profile, draft, bans,
+matchmaking, achievement/progression and multiplayer regression tests pass.
+
+UI tests use the real client with a DOM/canvas fixture. A public Render deploy
+and physical-device interaction/layout have not been tested here.
