@@ -1,11 +1,11 @@
-ZONEBREAK 1.8.0 — Currency art, player icons and two pass tracks
+ZONEBREAK 1.8.1 — Mobile release-to-attack
 
 Upload ALL extracted files to the SAME repository root connected to Render.
 Include the NEW icons.js and currency-art.js. These contain all icon/currency
 artwork. No public folder, sprite folder or separate art upload is needed.
 The archive also includes test/ and versioned package.json/package-lock.json.
 
-After committing, deploy the latest commit. /health must say version 1.8.0.
+After committing, deploy the latest commit. /health must say version 1.8.1.
 Keep the same website URL so existing browser saves remain available.
 
 Update the same GitHub repository connected to your current Render service.
@@ -26,7 +26,7 @@ and npm start. Docker Build Context Directory is . (a single dot).
 Commands do not belong in the Docker Build Context Directory field.
 
 Commit all updated files before deploying the latest commit.
-After deployment, /health should report version 1.8.0.
+After deployment, /health should report version 1.8.1.
 Test scripts are inside test/. Verify locally with npm test.
 
 This release has 88 active fighters, eight per class. Old prefixed variants
@@ -65,3 +65,7 @@ Upload all updated files. Render settings are unchanged.
 1.8.0: Central selected-fighter preview and dedicated collection/build, mode,
 profile and settings screens. Touch-friendly portrait and landscape layouts.
 All existing gameplay and progression systems remain connected.
+
+1.8.1: Upload all updated files. Mobile attack stick now aims while held and
+fires once on release. The guide is hidden while idle. Updated server.cjs
+preserves quick release shots online; update it with the client files.

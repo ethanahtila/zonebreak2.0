@@ -1,4 +1,4 @@
-# ZONEBREAK 1.8.0 — Icons, currencies and reward tracks
+# ZONEBREAK 1.8.1 — Mobile release-to-attack
 
 The active roster is now **88 fighters: eight per class**. Repeated prefix variants are no longer selectable. Every fighter has a unique one-word name. Existing shared simulation primitives are reused, while the selected designs have different attack rules and complete kits. `identities.js` is the explicit active roster; `FIGHTERS.md` describes every kit.
 
@@ -20,7 +20,7 @@ Upload **all contents of this folder** to the repository root, including `icons.
 
 ## Phone controls
 
-Phone controls appear automatically on devices with a coarse pointer. Landscape is recommended. Left stick: move. Right stick: drag to aim and shoot; release to stop. The Super stick: hold/drag to aim, release to cast. Gadget and Hypercharge use separate buttons. Pilots have Repair and Board/Exit; Zonebreak has held Break and Preview buttons. Summoner orders are tappable. The match menu and Training exit remain accessible.
+Phone controls appear automatically on devices with a coarse pointer. Landscape is recommended. Left stick: move. Right stick: hold/drag to aim; release to attack once. The white guide is hidden when not aiming. The Super stick: hold/drag to aim, release to cast. Gadget and Hypercharge use separate buttons. Pilots have Repair and Board/Exit; Zonebreak has held Break and Preview buttons. Summoner orders are tappable. The match menu and Training exit remain accessible.
 
 Touch input is independent of mouse capture and supports simultaneous fingers. Cancellation, focus loss and pausing clear held input. Touch uses the same authoritative input format as desktop multiplayer. Desktop bindings are unchanged.
 
@@ -154,3 +154,19 @@ are not newly server-authenticated or cross-device accounts. Keep the same site
 origin and browser storage to retain them. Super Powers machines are inactive;
 the future planned machine price remains 1,000 Zones and release order 22 → 1.
 There are no new fighters in this release.
+
+
+## 1.8.1 mobile aiming
+
+Hold/drag the attack stick to show the white guide and aim without shooting.
+Release to fire one normal attack in the release direction, then hide the guide.
+Artillery still lets you choose any distance inside its range. Releasing uses
+the final finger position. Normal weapon ammo, cooldown and burst rules apply.
+A quick tap fires in the current direction; this update adds no auto-targeting.
+
+Movement remains independent. Cancellation, lost pointer capture, blur and
+opening the match menu do not fire. A pending release is cleared on reset.
+Super keeps its existing drag-to-aim/release-to-cast behavior. Desktop retains
+its visible guide and hold-to-fire behavior. Mobile release commands are
+retained for one server tick so a following idle packet cannot erase them.
+No continuous packets or higher network update rates were added.

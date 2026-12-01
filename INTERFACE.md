@@ -1,4 +1,4 @@
-# ZONEBREAK 1.8.0 interface
+# ZONEBREAK 1.8.1 interface
 
 The requested reference uses a central selected fighter, side navigation, progression shortcuts and an event selector beside the main Play action. This update adopts that arrangement with ZONEBREAK's existing vector art, original colors and existing game rules. It does not include Brawl Stars assets or import its economy, unlock requirements or matchmaking rules.
 
@@ -50,3 +50,12 @@ Additional official references: Battle Cards
 (https://support.supercell.com/brawl-stars/en/articles/battle-cards-7.html) and
 Brawl Pass (https://support.supercell.com/brawl-stars/en/articles/brawl-pass-quests-7.html).
 Artwork and animation are original ZONEBREAK presentations.
+
+
+## Mobile attack stick — 1.8.1
+
+The white attack guide is visible only while the attack stick is held. Holding
+or dragging does not fire; releasing queues one attack, then hides the guide.
+Super previews remain visible while aiming Super. Cancellation/blur/menu resets
+never count as releases. Artillery distance control and the two-stick layout
+remain. Desktop aiming and firing are unchanged.
