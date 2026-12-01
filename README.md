@@ -1,4 +1,4 @@
-# ZONEBREAK 1.7.7 — Quad Attack Themes
+# ZONEBREAK 1.7.8 — Damage Numbers and Match Stats
 
 The active roster is now **88 fighters: eight per class**. Repeated prefix variants are no longer selectable. Every fighter has a unique one-word name. Existing shared simulation primitives are reused, while the selected designs have different attack rules and complete kits. `identities.js` is the explicit active roster; `FIGHTERS.md` describes every kit.
 
@@ -38,7 +38,7 @@ Prioritize distinct, tested designs. Add approximately one or two new fighters o
 
 Touch gestures are covered with DOM/pointer-event simulation. A physical Android/iPhone device test is recommended before publishing to an app store.
 
-## 1.7.7 Ranked flow
+## 1.7.8 Ranked flow
 
 Ranked requires 1,000 road trophies and an owned fighter for entry. Six seats form two teams of three. Bots may fill after 2:30. All players see shared mode/map wheels and a full-map preview before selecting.
 
@@ -56,7 +56,7 @@ Swap requests expire and are invalidated by changed picks or completed swaps. Cr
 
 MY RANK remains a dedicated menu tab showing rank, division, points, a progress bar and the next division or rank.
 
-## 1.7.7 Mobile performance
+## 1.7.8 Mobile performance
 
 - Phone canvas density is capped at one physical pixel per CSS pixel instead of up to two in each dimension.
 - Phone terrain buffers use half resolution in each dimension and retain at most two maps.
@@ -92,3 +92,13 @@ Super Powers are a future design only: see SUPER-POWERS-DESIGN.md. No Bling, whe
 ## Quads
 
 The existing 88 fighters now belong to 22 fixed quads, recorded in quads.js and QUADS.md. Quad members share a lightweight vector attack motif while keeping their distinct mechanics, stats, colors and class. Main projectile and lob art retains its own shape; a small thematic trail mark ties the quad together. Instant and close attacks also display the motif at the weapon. Quad names and membership are deliberately absent from the fighter menu. Super Powers, Bling and machines remain future features. Upload quads.js with the other updated files.
+
+## Authored future Super Powers
+
+SUPER-POWERS-CATALOG.md and its matching JSON contain all 792 proposed powers, with one unique effect for every gadget/passive slot and one hypercharge basic upgrade per fighter. QUAD-RANKING.md ranks projected quad strength using those designs. These are inactive design files; gameplay and version remain 1.7.8.
+
+## Damage numbers and match statistics
+
+Landed hits show floating damage numbers to their attacker, including damage from their companions, damage-over-time and deployables. Figures use health actually removed after mitigation and overkill clamping, not the attack's advertised damage. Hits within a short burst can combine for readability. Popups are client-only animations of authoritative hit events, deduplicated across snapshots and bounded to 40 on screen. They expire after 0.7 seconds. No predicted hits or zero-damage immunity numbers are shown.
+
+The results table shows knockouts, deaths, K/D, damage and healing for every player. K/D divides knockouts by max(1, deaths), shown to two decimal places. The wider table scrolls horizontally on narrow phones. Super Powers and Zones machines remain inactive.

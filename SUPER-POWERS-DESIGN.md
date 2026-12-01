@@ -1,10 +1,10 @@
 # Super Powers — future feature design
 
-Status: design only. Super Powers, Bling and machines are not enabled in 1.7.7. Fixed quad membership and cosmetic attack motifs are implemented separately; see QUADS.md. Build it only when requested.
+Status: design only. Super Powers, Zones and machines are not enabled in 1.7.8. Fixed quad membership and cosmetic attack motifs are implemented separately; see QUADS.md. Build it only when requested.
 
 ## Requested behavior
 
-Bling is a new currency used for a machine with a wheel featuring exactly four fixed fighters. A spin unlocks a fighter-specific Super Power for one gadget, passive or hypercharge. Every gadget and every passive needs its own distinct authored boost; changing a name or color does not count. More possible outcomes make a particular desired boost harder to obtain.
+Zones is a new currency used for a machine with a wheel featuring exactly four fixed fighters. A spin unlocks a fighter-specific Super Power for one gadget, passive or hypercharge. Every gadget and every passive needs its own distinct authored boost; changing a name or color does not count. More possible outcomes make a particular desired boost harder to obtain.
 
 A gadget Super Power adds a brief useful effect when that gadget activates, such as a short slow. A passive Super Power adds a distinct secondary benefit to that passive. A hypercharge Super Power modifies the fighter's main attack only while hypercharge is active; it stops immediately when hypercharge ends. It does not permanently alter the basic attack.
 
@@ -27,8 +27,8 @@ Implementation should use a single stable quad registry with four unique fighter
 ## Proposed implementation
 
 - Stable definitions keyed by fighter ID and ability slot, with authored descriptions, effect handlers and explicit limits. Avoid multiplying one generic effect across the entire roster.
-- Profile fields for Bling balance, owned power IDs and equipped choices, migrated without changing levels, trophies or equipment already owned. The final equipment/stacking rule needs a decision before implementation.
-- Persist the machine ID, its fixed four fighter IDs and reward pool before showing the animation. Resolve the reward exactly once, deduct Bling once and write a transaction ID so refreshes cannot charge twice or reroll results.
+- Profile fields for Zones balance, owned power IDs and equipped choices, migrated without changing levels, trophies or equipment already owned. The final equipment/stacking rule needs a decision before implementation.
+- Persist the machine ID, its fixed four fighter IDs and reward pool before showing the animation. Resolve the reward exactly once, deduct Zones once and write a transaction ID so refreshes cannot charge twice or reroll results.
 - Compact multiplayer loadout fields for equipped power IDs. Validate fighter identity, ability ownership, eligibility and incompatibilities before accepting them. A client animation must never award an extra combat effect.
 - Gadget effects hook into successful activation; passive effects into the specific passive's events; hypercharge effects into basic-attack construction while hypercharge is active. Clear transient effects on death, respawn and hypercharge end as appropriate.
 - Replicate only equipped power IDs and active state flags. Render the ring and flame locally from existing hypercharge state, keeping snapshots small and avoiding extra per-frame network traffic.
@@ -36,6 +36,14 @@ Implementation should use a single stable quad registry with four unique fighter
 
 ## Decisions to settle when building
 
-Bling earnings and wheel cost; owned versus unowned fighters in a wheel; whether gadgets/passives must already be owned to receive their power; exact reward odds; duplicate rewards and fallback; whether powers equip automatically or have selection limits; how Mutation Madness assigns donor powers. Do not assume these rules are approved.
+Zones earnings and owned versus unowned fighters in a wheel; whether gadgets/passives must already be owned to receive their power; exact reward odds; duplicate rewards and fallback; whether powers equip automatically or have selection limits; how Mutation Madness assigns donor powers. Do not assume these rules are approved.
 
-The present game stores progress in browser profiles. Account-wide, tamper-resistant Bling and purchase transactions would require server-persisted player profiles; a cosmetic spin animation cannot provide that security.
+The present game stores progress in browser profiles. Account-wide, tamper-resistant Zones and purchase transactions would require server-persisted player profiles; a cosmetic spin animation cannot provide that security.
+
+## Individual designs completed
+
+All 792 individual proposed upgrades are now recorded in SUPER-POWERS-CATALOG.md and the matching JSON catalog, with explicit proc budgets and form handling. QUAD-RANKING.md evaluates those proposals alongside current kits. The catalogs are design documents only and are not imported, served as gameplay configuration, or enabled by the game.
+
+## Confirmed future machine economy and release order
+
+The currency is Zones, replacing the earlier working name Bling. Zones will be hard to collect; acquisition rates remain to be designed. One machine spin costs 1,000 Zones and grants one Super Power from its fixed quad. Machines will release from rank 22 (Foundations) through rank 1 (Patchwork Patrol), using QUAD-RANKING.md. Future fighters are planned as members of new four-fighter quads and still arrive only at major releases. Zones and machines remain inactive until the user requests implementation.
