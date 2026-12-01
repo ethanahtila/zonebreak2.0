@@ -1,0 +1,17 @@
+ZONEBREAK 1.8.0 verification — December 1, 2026
+
+npm ci --omit=dev: passed (vendored dependencies, synchronized lockfile).
+node build.cjs: passed, fully embedded PLAY.html, about 700 KiB.
+npm test: 187 passed, 0 failed.
+
+Includes real production-start /health and asset requests, two real WebSocket
+clients creating/joining a friends room, cosmetic metadata in match snapshots,
+existing multiplayer/draft/mobile-input/regression coverage, profile migration,
+daily Zones limits/reset, icon shop purchases/restoration, lootbox odds and
+no-reroll duplicates, pass track migration/backfill/catch-up/season turnover,
+free quest XP, pass paging, queue rendering/cancellation and currency art.
+All 36 icon SVGs parsed/rendered. All three embedded currency WebPs checked for
+384x384 bounds, transparency and under-50KB size each.
+
+Browser UI assertions use the real app with a DOM/canvas fixture. Real-device
+layout, touch feel and a public Render deployment have not been verified here.

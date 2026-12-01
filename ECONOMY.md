@@ -1,3 +1,26 @@
+# Current additions — 1.8.0
+
+Zones: 2 per win for the first five wins per Eastern day, plus 5 for duplicate
+lootbox icons. Training, losses and duplicate match submissions pay none.
+36 profile icons: four free starters, 32 collectibles priced at 40/75/125/200
+Zones, six personalized daily icon offers, permanent ownership and eight free
+frame colors. Final Mythic/Legendary icon odds are 2%/4%; select once from all
+32 collectibles including owned ones. Existing ability/hypercharge odds stay
+5%/8% and 2% Legendary hypercharges, in separate roll intervals.
+
+The three-month, 300-level pass retains its 3,000-coin purchased track (reward
+every level, lootbox every 30). The free track rewards every four levels,
+replacing the reward at each multiple of 60 with a lootbox. Coin/credit rewards
+stay below 50. Free quests grant 100 pass XP alongside their coins. Paid quests
+keep their XP. Match XP stays 40 for wins and 20 otherwise. Existing XP, paid
+claims and ownership survive migration; free rewards backfill once.
+
+These balances remain browser-local, as before. Machines/Super Powers are not
+active. See README.md for deployment and the full current feature description.
+Older sections below are historical and do not supersede current behavior.
+
+---
+
 # Hypercharge economy — 1.2.6
 
 Each fighter's hypercharge costs 2,500 coins and can only be purchased when the

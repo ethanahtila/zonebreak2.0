@@ -1,4 +1,4 @@
-# ZONEBREAK 1.7.9 — Fighter-first Lobby
+# ZONEBREAK 1.8.0 — Icons, currencies and reward tracks
 
 The active roster is now **88 fighters: eight per class**. Repeated prefix variants are no longer selectable. Every fighter has a unique one-word name. Existing shared simulation primitives are reused, while the selected designs have different attack rules and complete kits. `identities.js` is the explicit active roster; `FIGHTERS.md` describes every kit.
 
@@ -14,7 +14,7 @@ Requires Node.js 24. No external npm dependencies are needed; WebSockets are ven
 - Local address: `http://localhost:3000`
 - Verification: `npm test`
 
-Upload **all contents of this folder** to the repository root, including the new `identities.js` and `touch.js`. There is no public folder. Keep the existing Render service. The provided `render.yaml` keeps its existing Node configuration. Do not enter shell commands into Docker context or Root Directory fields.
+Upload **all contents of this folder** to the repository root, including `icons.js`, `currency-art.js`, `identities.js` and `touch.js`. There is no public folder. Keep the existing Render service. The provided `render.yaml` keeps its existing Node configuration. Do not enter shell commands into Docker context or Root Directory fields.
 
 `node build.cjs` regenerates `PLAY.html`, the self-contained offline practice build. Multiplayer needs the running Node server.
 
@@ -87,15 +87,15 @@ Claiming an eligible new map rotation gives 25 coins once per rotation, with no 
 
 Diamond requires three owned level-20 fighters; Mythic six; Platinum nine; Legendary, Masters and Pro twelve. Requirements apply to entering the rank and queueing there, without changing the selected fighter’s own eligibility rules. A win that would cross a locked threshold stops one point below it; Ranked XP and other match rewards still apply. Once the requirement is met, a later win can promote normally. Existing ranks and fighter levels are retained. These checks use the game’s existing browser profile and its compact server roster snapshot, not server-authenticated accounts.
 
-Super Powers are a future design only: see SUPER-POWERS-DESIGN.md. No Bling, wheels, boosts or new combat visuals are enabled in this release.
+Super Powers are a future design only: see SUPER-POWERS-DESIGN.md. No Super Powers wheels or combat boosts are enabled in this release. Zones are active for profile icons.
 
 ## Quads
 
-The existing 88 fighters now belong to 22 fixed quads, recorded in quads.js and QUADS.md. Quad members share a lightweight vector attack motif while keeping their distinct mechanics, stats, colors and class. Main projectile and lob art retains its own shape; a small thematic trail mark ties the quad together. Instant and close attacks also display the motif at the weapon. Quad names and membership are deliberately absent from the fighter menu. Super Powers, Bling and machines remain future features. Upload quads.js with the other updated files.
+The existing 88 fighters now belong to 22 fixed quads, recorded in quads.js and QUADS.md. Quad members share a lightweight vector attack motif while keeping their distinct mechanics, stats, colors and class. Main projectile and lob art retains its own shape; a small thematic trail mark ties the quad together. Instant and close attacks also display the motif at the weapon. Quad names and membership are deliberately absent from the fighter menu. Super Powers and machines remain future features. Zones are now earned for player icons. Upload quads.js with the other updated files.
 
 ## Authored future Super Powers
 
-SUPER-POWERS-CATALOG.md and its matching JSON contain all 792 proposed powers, with one unique effect for every gadget/passive slot and one hypercharge basic upgrade per fighter. QUAD-RANKING.md ranks projected quad strength using those designs. These are inactive design files; gameplay and version remain 1.7.9.
+SUPER-POWERS-CATALOG.md and its matching JSON contain all 792 proposed powers, with one unique effect for every gadget/passive slot and one hypercharge basic upgrade per fighter. QUAD-RANKING.md ranks projected quad strength using those designs. These are inactive design files; the proposed Super Powers remain inactive in 1.8.0.
 
 ## Damage numbers and match statistics
 
@@ -110,3 +110,47 @@ The home screen now centers a large preview of the selected fighter, with their 
 The home screen has portrait and landscape phone layouts, safe-area spacing, large touch buttons, compact resource counters and independently scrolling short-screen rails. The selected-fighter artwork is rendered only when menu data changes; the menu no longer redraws terrain every animation frame. No combat, currency, matchmaking or progression rules are changed. There are still 88 fighters, and Super Powers/ Zones machines remain inactive.
 
 See INTERFACE.md for navigation mapping and reference research. Render settings remain unchanged. Upload every updated file.
+
+
+## 1.8.0 profile icons and currencies
+
+Open Profile → Player Icons to choose from 36 original icons (four starters,
+32 collectibles) and eight free frame colors. Your choice appears on the home
+screen, matchmaking card, friends-room list and match results. It is cosmetic.
+
+Earn **2 Zones for each of your first five wins per day** (up to ten/day), in
+practice, online, friends or Ranked; Training earns none. The day resets at
+midnight America/New_York, including daylight saving time. The icon store has
+six personalized offers per day, separate from the six existing fighter colors.
+Prices are 40, 75, 125 or 200 Zones. Icons remain owned after the offers rotate.
+Final Mythic lootboxes have a 2% icon chance and Legendary 4%, in addition to
+the existing disjoint ability/hypercharge intervals. One collectible icon is
+selected from all 32, including owned icons; a duplicate pays 5 Zones with no
+reroll. Existing rarity upgrades and other special odds are retained.
+
+Coins, Credits and Zones have original transparent reward artwork, reused in
+wallets, both pass tracks, Trophy Road, Ranked Road, quests, recruitment, store
+prices, upgrades and lootbox/result reveals. Optimized WebP images are embedded
+in currency-art.js; do not omit that file. There are no separate sprite uploads.
+
+## 1.8.0 battle pass and queue preview
+
+The same three-month, 300-level pass now has **free and purchased tracks**.
+The purchased track still costs 3,000 coins, grants a reward every level and a
+lootbox every 30 levels. Free rewards occur every four levels, with a lootbox
+at 60, 120, 180, 240 and 300. No fighters are in either track. Rewards are still
+automatic. Existing purchased rewards/XP remain intact; newly available free
+rewards are backfilled once. Purchasing later also grants prior paid rewards.
+Free coin quests now contribute 100 pass XP; paid quests keep their XP rewards.
+The pass uses swipeable cards, progress/page controls and separate reward rows.
+
+While searching, your selected fighter walks across a compact local canvas.
+The queue still shows actual server counts and supports cancellation. The
+preview runs at at most 15fps only while searching; reduced-motion users get
+a static preview. It does not simulate a match or send extra network packets.
+
+Profiles, currencies and ownership use the existing browser-local save. They
+are not newly server-authenticated or cross-device accounts. Keep the same site
+origin and browser storage to retain them. Super Powers machines are inactive;
+the future planned machine price remains 1,000 Zones and release order 22 → 1.
+There are no new fighters in this release.
