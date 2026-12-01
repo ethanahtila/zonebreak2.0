@@ -1,4 +1,4 @@
-# ZONEBREAK 1.7.8 — Damage Numbers and Match Stats
+# ZONEBREAK 1.7.9 — Fighter-first Lobby
 
 The active roster is now **88 fighters: eight per class**. Repeated prefix variants are no longer selectable. Every fighter has a unique one-word name. Existing shared simulation primitives are reused, while the selected designs have different attack rules and complete kits. `identities.js` is the explicit active roster; `FIGHTERS.md` describes every kit.
 
@@ -38,7 +38,7 @@ Prioritize distinct, tested designs. Add approximately one or two new fighters o
 
 Touch gestures are covered with DOM/pointer-event simulation. A physical Android/iPhone device test is recommended before publishing to an app store.
 
-## 1.7.8 Ranked flow
+## 1.7.9 Ranked flow
 
 Ranked requires 1,000 road trophies and an owned fighter for entry. Six seats form two teams of three. Bots may fill after 2:30. All players see shared mode/map wheels and a full-map preview before selecting.
 
@@ -56,7 +56,7 @@ Swap requests expire and are invalidated by changed picks or completed swaps. Cr
 
 MY RANK remains a dedicated menu tab showing rank, division, points, a progress bar and the next division or rank.
 
-## 1.7.8 Mobile performance
+## 1.7.9 Mobile performance
 
 - Phone canvas density is capped at one physical pixel per CSS pixel instead of up to two in each dimension.
 - Phone terrain buffers use half resolution in each dimension and retain at most two maps.
@@ -95,10 +95,18 @@ The existing 88 fighters now belong to 22 fixed quads, recorded in quads.js and 
 
 ## Authored future Super Powers
 
-SUPER-POWERS-CATALOG.md and its matching JSON contain all 792 proposed powers, with one unique effect for every gadget/passive slot and one hypercharge basic upgrade per fighter. QUAD-RANKING.md ranks projected quad strength using those designs. These are inactive design files; gameplay and version remain 1.7.8.
+SUPER-POWERS-CATALOG.md and its matching JSON contain all 792 proposed powers, with one unique effect for every gadget/passive slot and one hypercharge basic upgrade per fighter. QUAD-RANKING.md ranks projected quad strength using those designs. These are inactive design files; gameplay and version remain 1.7.9.
 
 ## Damage numbers and match statistics
 
 Landed hits show floating damage numbers to their attacker, including damage from their companions, damage-over-time and deployables. Figures use health actually removed after mitigation and overkill clamping, not the attack's advertised damage. Hits within a short burst can combine for readability. Popups are client-only animations of authoritative hit events, deduplicated across snapshots and bounded to 40 on screen. They expire after 0.7 seconds. No predicted hits or zero-damage immunity numbers are shown.
 
 The results table shows knockouts, deaths, K/D, damage and healing for every player. K/D divides knockouts by max(1, deaths), shown to two decimal places. The wider table scrolls horizontally on narrow phones. Super Powers and Zones machines remain inactive.
+
+## Fighter-first interface
+
+The home screen now centers a large preview of the selected fighter, with their name, class, power level and fighter trophies. Collection, builds, mode selection, profile and settings use dedicated screens instead of one scrolling page. Store, recruitment, lootboxes, Trophy Road, Ranked Road, My Rank, quests and the pass remain connected to the existing systems. The event card beside Play opens the mode and connection-type selector. Friends opens the room creation/join controls; Training opens fighter selection with max-level training prepared.
+
+The home screen has portrait and landscape phone layouts, safe-area spacing, large touch buttons, compact resource counters and independently scrolling short-screen rails. The selected-fighter artwork is rendered only when menu data changes; the menu no longer redraws terrain every animation frame. No combat, currency, matchmaking or progression rules are changed. There are still 88 fighters, and Super Powers/ Zones machines remain inactive.
+
+See INTERFACE.md for navigation mapping and reference research. Render settings remain unchanged. Upload every updated file.

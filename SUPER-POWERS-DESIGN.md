@@ -1,6 +1,6 @@
 # Super Powers — future feature design
 
-Status: design only. Super Powers, Zones and machines are not enabled in 1.7.8. Fixed quad membership and cosmetic attack motifs are implemented separately; see QUADS.md. Build it only when requested.
+Status: design only. Super Powers, Zones and machines are not enabled in 1.7.9. Fixed quad membership and cosmetic attack motifs are implemented separately; see QUADS.md. Build it only when requested.
 
 ## Requested behavior
 
