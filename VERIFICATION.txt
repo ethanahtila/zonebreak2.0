@@ -1,29 +1,32 @@
-ZONEBREAK 1.8.2 verification — December 1, 2026
+ZONEBREAK 1.8.3 verification — December 2, 2026
 
-npm ci --omit=dev: passed; package/lockfile versions synchronized.
-node build.cjs: passed; self-contained PLAY.html, approximately 739 KiB.
-npm test: 280 passed, 0 failed.
-All modified JavaScript parses successfully.
+npm ci --omit=dev: passed; synchronized package/lockfile versions.
+node build.cjs: passed; fully embedded PLAY.html, approximately 747 KiB.
+npm test: 305 passed, 0 failed.
 
-Trophy Road: exhaustive 5,300-stop boundary/inverse checks through 1,000,000;
-Zones milestones and unchanged unlocks/Legendary stops; legacy migration at
-all spacing thresholds; one-time Zone backfill; stable retained reward IDs;
-no repeat grants after reload or trophy loss; correct UI positions and art.
+Five distinct finite named maps per family (45 including Training), every
+five-map daily rotation, shared Showdown/Mutation pools, Ranked map coverage,
+spawn/objective paths and all eight terrain states on all five Zonebreak maps.
+Native renderer previews of soccer and Zonebreak geometry were inspected.
 
-Foundations: all 36 definitions and authored behavior, real simulation gadget
-hooks for all four fighters, four distinct H follow-ups, no duplicate draws,
-transaction replay, completion/insufficient funds, save rollback, base ability
-requirements, Mutation disablement, extra-damage caps/no recursive charge,
-transient resets, pure previews, numeric shields and strongest speed effects.
-Dovetail's explicit-guide forward/backward alternation is verified.
+Soccer: mirrored goal-front blockers, clear kickoff areas and upper/lower
+approaches, finite timestep-independent rolling friction, lower-energy bounces,
+no high-speed wall tunneling or carried/kicked wall offset clipping. Center
+shots fail; going around cover can score on all five pitches. Six-bot matches
+finish; intermission/countdown time is included in the simulation tick budget.
 
-Real WebSocket match: both players retain powered builds; server creates
-powered attacks and sends compact snapshots without per-attack budget history.
-Ranked ownership masks round-trip all nine powers for each Foundations fighter.
-Powered bot matches finish with finite actor positions and bounded strikes.
-Production startup, /health version, /powers.js and all assets pass.
-Existing mobile-release controls, roster, combat, pass, profile, draft, bans,
-matchmaking, achievement/progression and multiplayer regression tests pass.
+Power shots: full Super consumption for all classes, longer finite range,
+visible vector flame, normal harmless catching, exactly one same-team return
+inside 1.5 seconds, no chain on the next catch, expiration, opponent/original
+kicker catches, fresh Super renewal, stop/goal/kickoff cleanup and independent
+kick vs weapon cooldowns. Mobile Super aiming/release and finite power aimer
+are checked. Real WebSocket matches verify synchronized rolling/stopping and
+one natural three-player power relay before the final catch clears power.
 
-UI tests use the real client with a DOM/canvas fixture. A public Render deploy
-and physical-device interaction/layout have not been tested here.
+All previous Foundations, progression, profile, Ranked draft/bans, mobile,
+multiplayer, roster, combat and production startup/health/asset tests pass.
+No higher network update rate or larger terrain-buffer cache was introduced.
+
+UI assertions use the real client with a DOM/canvas fixture; visual geometry
+inspection uses the native canvas renderer. Public Render deployment and
+physical-device interaction/layout have not been verified here.

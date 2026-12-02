@@ -1,4 +1,4 @@
-# ZONEBREAK 1.8.2 interface
+# ZONEBREAK 1.8.3 interface
 
 The requested reference uses a central selected fighter, side navigation, progression shortcuts and an event selector beside the main Play action. This update adopts that arrangement with ZONEBREAK's existing vector art, original colors and existing game rules. It does not include Brawl Stars assets or import its economy, unlock requirements or matchmaking rules.
 
@@ -66,3 +66,14 @@ remain. Desktop aiming and firing are unchanged.
 Shop → SUPER POWERS shows the four fixed fighters, remaining outcome odds, all
 36 effects and ownership. A labeled 1,000-Zone spin saves before revealing the
 actual result. Fighter builds show matching owned powers without quad labels.
+
+
+## Soccer and map rotation — 1.8.3
+
+Five maps per family participate in daily mode rotation and Ranked selection.
+Training also rotates five layouts. Shared Showdown/Mutation pools are retained.
+While carrying the ball, the white/yellow aimer shows finite kick range instead
+of the fighter weapon. Super becomes POWER SHOT, costs a full Super and adds a
+flame. One teammate return remains powered for 1.5 seconds; the next catch ends
+power. The catcher's countdown appears in Super status. The existing mobile
+hold/drag/release controls are retained.

@@ -1,6 +1,12 @@
-# ZONEBREAK 1.8.2 — Foundations and Trophy Road
+# ZONEBREAK 1.8.3 — Five maps and soccer power shots
 
-**Current release:** Trophy Road now grants 5 Zones at 200 and every +1,000
+**1.8.3:** Five distinct layouts for every map family, tougher soccer goal
+approaches, natural ball slowdown and flaming Super power shots. A teammate
+can return a power shot ONCE within 1.5 seconds; the next catch ends its power.
+See MAPS.md for all 45 map names, shared pools, physics and controls.
+
+
+**1.8.2 progression retained:** Trophy Road now grants 5 Zones at 200 and every +1,000
 trophies, with 50-trophy stops after 5,000, 100 after 10,000 and 200 after
 20,000. Old claimed rewards are retained and passed Zone stops backfill once.
 Shop → Super Powers opens **Foundations**, the first 36-power machine, at
