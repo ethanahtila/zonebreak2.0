@@ -1,32 +1,27 @@
-ZONEBREAK 1.8.3 verification — December 2, 2026
+ZONEBREAK 1.8.4 verification — December 2, 2026
 
-npm ci --omit=dev: passed; synchronized package/lockfile versions.
-node build.cjs: passed; fully embedded PLAY.html, approximately 747 KiB.
-npm test: 305 passed, 0 failed.
+npm ci --omit=dev: passed; package/lockfile versions synchronized.
+node build.cjs: passed; fully embedded PLAY.html, approximately 749 KiB.
+npm test: 314 passed, 0 failed.
+All modified JavaScript parses successfully.
 
-Five distinct finite named maps per family (45 including Training), every
-five-map daily rotation, shared Showdown/Mutation pools, Ranked map coverage,
-spawn/objective paths and all eight terrain states on all five Zonebreak maps.
-Native renderer previews of soccer and Zonebreak geometry were inspected.
+Ranked minimum: menu/queue eligibility, compact and explicit rosters, direct
+picks, forged level requests, stale timeout highlights, build edits and swaps
+require a base level of at least 16. Saved ownership and levels are unchanged.
+Existing 1,000-Trophy-Road and high-rank max-level-count gates still apply.
 
-Soccer: mirrored goal-front blockers, clear kickoff areas and upper/lower
-approaches, finite timestep-independent rolling friction, lower-energy bounces,
-no high-speed wall tunneling or carried/kicked wall offset clipping. Center
-shots fail; going around cover can score on all five pitches. Six-bot matches
-finish; intermission/countdown time is included in the simulation tick budget.
+Bots: seeded draft samples and confirmed choices cover all four levels 17–20,
+independent of supplied trophy counts or low-level bot inputs. Timeout and
+disconnected-drafter replacements use the same range. Live Ranked disconnect
+takeovers reroll into that range while preserving health percentage, death
+state and player profile data. Non-Ranked bot scaling remains untouched.
 
-Power shots: full Super consumption for all classes, longer finite range,
-visible vector flame, normal harmless catching, exactly one same-team return
-inside 1.5 seconds, no chain on the next catch, expiration, opponent/original
-kicker catches, fresh Super renewal, stop/goal/kickoff cleanup and independent
-kick vs weapon cooldowns. Mobile Super aiming/release and finite power aimer
-are checked. Real WebSocket matches verify synchronized rolling/stopping and
-one natural three-player power relay before the final catch clears power.
+Real WebSocket test rejects a level-15 entry, admits level 16, forces the
+existing 2:30 bot-fill deadline, completes a Ranked draft, verifies all live
+fighter levels and disconnects one player while the other remains connected.
+Offline draft UI hides below-level options, shows the minimum and launches
+with eligible human and bot builds. Prior draft/ban/selection/timer/build/swap,
+progression, Foundations, mobile, multiplayer and soccer/map tests pass.
 
-All previous Foundations, progression, profile, Ranked draft/bans, mobile,
-multiplayer, roster, combat and production startup/health/asset tests pass.
-No higher network update rate or larger terrain-buffer cache was introduced.
-
-UI assertions use the real client with a DOM/canvas fixture; visual geometry
-inspection uses the native canvas renderer. Public Render deployment and
-physical-device interaction/layout have not been verified here.
+UI tests use the real client with a DOM/canvas fixture. Public Render deploy
+and physical-device interaction/layout have not been verified here.

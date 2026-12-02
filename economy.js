@@ -23,7 +23,7 @@ function roadFor(p){const cur=roadCountAt(p.roadBest||0),from=Math.max(0,cur-12)
 function grantRoad(p,r,rewards){if(r.type==='zones')p.zones=(p.zones||0)+r.amount;else if(r.type==='coins')p.coins+=r.amount;else if(r.type==='credits'){for(const fighter of grantCredits(p,r.amount))rewards.push({type:'unlock',fighter,source:'credits'});}else if(r.type==='chest')p.chests.push({id:r.id+'-'+p.roadSeed,seed:Math.floor(roll(p.roadSeed,hash(r.id))*4294967296),clicks:0,tier:r.tier||0,claimed:false,reward:null});else if(r.type==='fighter'){if(p.fighters[r.fighter].unlocked)p.coins+=100;else{p.fighters[r.fighter].unlocked=true;advanceTarget(p);ensureOffer(p);}}}
 function claimRoad(p){const rewards=[],reach=roadCountAt(p.roadBest||0);while(p.roadClaimed<reach){const r=roadEntry(p,p.roadClaimed++);rewards.push({...r});grantRoad(p,r,rewards);}return rewards;}
 function modeUnlocked(p,id){return (Z.MODE_UNLOCKS[id]||0)<=(p.roadBest||0)&&(!Z.mode(id).mutation||Object.values(p.fighters).filter(f=>f.unlocked).length>=5);}
-const RANKED_MIN_LEVEL=1;
+const RANKED_MIN_LEVEL=16;
 const MAP_BONUS_COINS=25,RANKED_MAX_REQUIREMENTS=[{points:2000,count:3,rank:'Diamond'},{points:2500,count:6,rank:'Mythic'},{points:3000,count:9,rank:'Platinum'},{points:3500,count:12,rank:'Legendary'}];
 function rankedRequirement(points){return RANKED_MAX_REQUIREMENTS.filter(r=>points>=r.points).at(-1)?.count||0;}
 function maxLevelCount(p){return Z.fighters.filter(c=>p.fighters[c.id]?.unlocked&&p.fighters[c.id].level>=Z.MAX_LEVEL).length;}
