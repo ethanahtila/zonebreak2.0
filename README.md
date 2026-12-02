@@ -1,13 +1,4 @@
-# ZONEBREAK 1.8.4 — Ranked fighter levels
-
-**1.8.4:** Ranked requires owned fighters at base level 16 or higher. This is
-checked at menu/queue entry, draft selection, automatic confirmation, build
-edits and swaps. Ranked bots receive random levels 17–20 for each fighter in
-their draft pool, independent of trophies. Draft replacements and in-match
-Ranked disconnect takeovers obey that range too. Live replacements retain
-health percentage and ownership restrictions; saved profiles are not leveled
-or downgraded. Non-Ranked bot scaling and match rules are unchanged.
-
+# ZONEBREAK 1.8.3 — Five maps and soccer power shots
 
 **1.8.3:** Five distinct layouts for every map family, tougher soccer goal
 approaches, natural ball slowdown and flaming Super power shots. A teammate
@@ -64,7 +55,7 @@ Touch gestures are covered with DOM/pointer-event simulation. A physical Android
 
 ## 1.7.9 Ranked flow
 
-Ranked requires 1,000 road trophies and an owned fighter at base level 16 or higher for entry. Six seats form two teams of three. Bots may fill after 2:30. All players see shared mode/map wheels and a full-map preview before selecting.
+Ranked requires 1,000 road trophies and an owned fighter for entry. Six seats form two teams of three. Bots may fill after 2:30. All players see shared mode/map wheels and a full-map preview before selecting.
 
 Diamond and above have one confirmed ban per student before fighter selection. Diamond and Mythic share a 20-second ban clock; Platinum and above alternate teams with 20 seconds per ban and no duplicate bans. Highlight then confirm to ban; unconfirmed human bans expire without applying. Confirmed bans exclude a fighter for both teams for the match. A ban cannot strand the room without a valid owned lineup.
 

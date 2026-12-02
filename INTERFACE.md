@@ -1,4 +1,4 @@
-# ZONEBREAK 1.8.4 interface
+# ZONEBREAK 1.8.3 interface
 
 The requested reference uses a central selected fighter, side navigation, progression shortcuts and an event selector beside the main Play action. This update adopts that arrangement with ZONEBREAK's existing vector art, original colors and existing game rules. It does not include Brawl Stars assets or import its economy, unlock requirements or matchmaking rules.
 
@@ -77,13 +77,3 @@ of the fighter weapon. Super becomes POWER SHOT, costs a full Super and adds a
 flame. One teammate return remains powered for 1.5 seconds; the next catch ends
 power. The catcher's countdown appears in Super status. The existing mobile
 hold/drag/release controls are retained.
-
-
-## Ranked eligibility — 1.8.4
-
-PLAY RANKED requires an owned selected fighter at level 16 or higher, plus the
-existing Trophy Road/rank requirements. The draft lists only eligible owned
-fighters and explains the level-16 minimum. Under-level highlighted selections,
-forged picks and invalid build changes are rejected. Bot fill and replacement
-levels are independently randomized from 17 through 20. Other-mode collection,
-upgrading, matchmaking and bot scaling remain unchanged.

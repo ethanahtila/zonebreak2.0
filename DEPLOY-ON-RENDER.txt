@@ -1,25 +1,20 @@
-1.8.4: Upload ALL updated files, especially ranked.js, economy.js, server.cjs,
-draft-ui.js, app.js and PLAY.html. Ranked minimum is level 16 for players;
-bots get random levels 17–20. Existing saves and non-Ranked scaling are retained.
-Render commands/settings below stay the same. /health should report 1.8.4.
-
 1.8.3: Upload ALL extracted files to the existing repository root, including
 core.js, render.js, app.js, index.html and PLAY.html. The five-map data and ball
 physics are code; no new image folders or dependencies are required. Existing
 powers.js, icons.js and currency-art.js remain required. Render settings below
-stay the same. /health must report version 1.8.4 after deployment.
+stay the same. /health must report version 1.8.3 after deployment.
 
 IMPORTANT 1.8.2: Include the NEW powers.js with ALL updated client/server files.
 The server requires this module too. Deploy the latest complete commit.
 
-ZONEBREAK 1.8.4 — Ranked fighter levels
+ZONEBREAK 1.8.3 — Five maps and soccer power shots
 
 Upload ALL extracted files to the SAME repository root connected to Render.
 Include the NEW icons.js and currency-art.js. These contain all icon/currency
 artwork. No public folder, sprite folder or separate art upload is needed.
 The archive also includes test/ and versioned package.json/package-lock.json.
 
-After committing, deploy the latest commit. /health must say version 1.8.4.
+After committing, deploy the latest commit. /health must say version 1.8.3.
 Keep the same website URL so existing browser saves remain available.
 
 Update the same GitHub repository connected to your current Render service.
@@ -40,7 +35,7 @@ and npm start. Docker Build Context Directory is . (a single dot).
 Commands do not belong in the Docker Build Context Directory field.
 
 Commit all updated files before deploying the latest commit.
-After deployment, /health should report version 1.8.4.
+After deployment, /health should report version 1.8.3.
 Test scripts are inside test/. Verify locally with npm test.
 
 This release has 88 active fighters, eight per class. Old prefixed variants
