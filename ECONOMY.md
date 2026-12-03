@@ -1,7 +1,7 @@
 # Current additions — 1.8.2
 
 Trophy Road spacing: 25 through 5,000, then 50 through 10,000, then 100 through
-20,000, then 200 through 1,000,000. The road has 5,300 stops. Five Zones at 200
+20,000, then 200 through 1,000,000. The road has 5,300 stops. 50 Zones at 200
 and each +1,000 thereafter. Existing old-road rewards are retained; passed
 Zone stops backfill once. Other Zone income is unchanged.
 
@@ -14,7 +14,7 @@ after completion, no base-unlock bypass. See FOUNDATIONS.md.
 
 # Current additions — 1.8.0
 
-Zones: 2 per win for the first five wins per Eastern day, plus 5 for duplicate
+Zones: 20 per win for the first five wins per Eastern day, plus 5 for duplicate
 lootbox icons. Training, losses and duplicate match submissions pay none.
 36 profile icons: four free starters, 32 collectibles priced at 40/75/125/200
 Zones, six personalized daily icon offers, permanent ownership and eight free

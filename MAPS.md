@@ -1,6 +1,13 @@
+# Map pools — 1.9.6
+
+This release adds three-map pools for 3v3 Wipeout, 5v5 Knockout, 5v5 Soccer
+and 5v5 Wipeout (12 new pool entries; 57 total). See PARTY-EVENTS.md for their
+names and nine-day mode/map schedule. The original pools below retain five maps
+each and their existing staggered rotations.
+
 # Five-map rotation and soccer update — 1.8.3
 
-Every map family now has five named, distinct layouts: 45 layouts including
+Each original map family has five named, distinct layouts: 45 layouts including
 Training. Solo/Duo Showdown share their five maps, as requested originally;
 Mutation variants use their corresponding Knockout/Duel pools. Ranked samples
 all five indices in each eligible competitive mode. Staggered daily rotation

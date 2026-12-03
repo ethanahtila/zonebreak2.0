@@ -1,7 +1,7 @@
 (function(root,factory){const api=factory(typeof module==='object'&&module.exports?require('./core.js'):root.Zone,typeof module==='object'&&module.exports?require('./icons.js'):root.ZoneIcons);if(typeof module==='object'&&module.exports)module.exports=api;else root.ZoneEconomy=api;})(typeof globalThis!=='undefined'?globalThis:this,(Z,Icons)=>{
 'use strict';
 const SP=Z.SUPER_POWERS;
-const TIME_ZONE='America/New_York',DAILY_LIMIT=5,ZONES_PER_WIN=2,ZONES_DAILY_WINS=5,HYPER_COST=2500,GADGET_COSTS=[150,300,600,1000],PASSIVE_COSTS=[250,450,750,1200];
+const TIME_ZONE='America/New_York',DAILY_LIMIT=5,ZONES_PER_WIN=20,ZONES_DAILY_WINS=5,HYPER_COST=2500,GADGET_COSTS=[150,300,600,1000],PASSIVE_COSTS=[250,450,750,1200];
 const RARITIES=[{name:'Common',color:'#b5c6b5',chance:.45,min:60,max:100},{name:'Rare',color:'#7dbbfa',chance:.25,min:120,max:180},{name:'Epic',color:'#bc96ed',chance:.12,min:240,max:360},{name:'Mythic',color:'#f48f9c',chance:.05,min:500,max:750},{name:'Legendary',color:'#f0cd70',chance:0,min:1000,max:1500}],CREDIT_DROPS=[30,70,150,300,500];
 const integer=(n,max=1e9)=>Math.max(0,Math.min(max,Math.floor(Number(n)||0)));
 const randomSeed=()=>Math.floor(Math.random()*4294967296);
@@ -11,8 +11,8 @@ const dayFormatter=new Intl.DateTimeFormat('en-US',{timeZone:TIME_ZONE,year:'num
 function dayKey(now=Date.now()){const a=Object.fromEntries(dayFormatter.formatToParts(new Date(now)).map(p=>[p.type,p.value]));return a.year+'-'+a.month+'-'+a.day;}
 function touchDay(p,now=Date.now()){const key=dayKey(now);if(p.daily.day!==key){p.daily={day:key,earned:0,zoneWins:0};return true;}return false;}
 function rarity(id){return Z.rarities.find(r=>r.id===id)||Z.rarities[0];}
-const ROAD_STEP=25,ROAD_MAX=1000000,RANKED_AT=1000,COMMON_AT=[50,125,225,350,475,600,700,800,875,850],MODE_AT=Object.fromEntries(Object.entries(Z.MODE_UNLOCKS).filter(([,v])=>v>0).map(([k,v])=>[v,k]));
-const ROAD_EDITION=2,ROAD_TOTAL=5300,ROAD_ZONES=5;
+const ROAD_STEP=25,ROAD_MAX=1000000,RANKED_AT=1000,COMMON_AT=[50,125,225,350,475,600,700,800,875,850],MODE_AT=Object.fromEntries(Object.entries(Z.MODE_UNLOCKS).filter(([k,v])=>v>0&&!Z.mode(k).killTarget&&!Z.mode(k).daily5).map(([k,v])=>[v,k]));
+const ROAD_EDITION=2,ROAD_TOTAL=5300,ROAD_ZONES=50;
 function roadCountAt(trophies){const t=integer(trophies,ROAD_MAX);return t<=5000?Math.floor(t/25):t<=10000?200+Math.floor((t-5000)/50):t<=20000?300+Math.floor((t-10000)/100):400+Math.floor((t-20000)/200);}
 function roadAt(i){if(i<0)return 0;const n=integer(i,ROAD_TOTAL-1)+1;return n<=200?n*25:n<=300?5000+(n-200)*50:n<=400?10000+(n-300)*100:20000+(n-400)*200;}
 function roadSpacing(t){return t<5000?25:t<10000?50:t<20000?100:200;}
@@ -23,7 +23,7 @@ function roadFor(p){const cur=roadCountAt(p.roadBest||0),from=Math.max(0,cur-12)
 function grantRoad(p,r,rewards){if(r.type==='zones')p.zones=(p.zones||0)+r.amount;else if(r.type==='coins')p.coins+=r.amount;else if(r.type==='credits'){for(const fighter of grantCredits(p,r.amount))rewards.push({type:'unlock',fighter,source:'credits'});}else if(r.type==='chest')p.chests.push({id:r.id+'-'+p.roadSeed,seed:Math.floor(roll(p.roadSeed,hash(r.id))*4294967296),clicks:0,tier:r.tier||0,claimed:false,reward:null});else if(r.type==='fighter'){if(p.fighters[r.fighter].unlocked)p.coins+=100;else{p.fighters[r.fighter].unlocked=true;advanceTarget(p);ensureOffer(p);}}}
 function claimRoad(p){const rewards=[],reach=roadCountAt(p.roadBest||0);while(p.roadClaimed<reach){const r=roadEntry(p,p.roadClaimed++);rewards.push({...r});grantRoad(p,r,rewards);}return rewards;}
 function modeUnlocked(p,id){return (Z.MODE_UNLOCKS[id]||0)<=(p.roadBest||0)&&(!Z.mode(id).mutation||Object.values(p.fighters).filter(f=>f.unlocked).length>=5);}
-const RANKED_MIN_LEVEL=1;
+const RANKED_MIN_LEVEL=16;
 const MAP_BONUS_COINS=25,RANKED_MAX_REQUIREMENTS=[{points:2000,count:3,rank:'Diamond'},{points:2500,count:6,rank:'Mythic'},{points:3000,count:9,rank:'Platinum'},{points:3500,count:12,rank:'Legendary'}];
 function rankedRequirement(points){return RANKED_MAX_REQUIREMENTS.filter(r=>points>=r.points).at(-1)?.count||0;}
 function maxLevelCount(p){return Z.fighters.filter(c=>p.fighters[c.id]?.unlocked&&p.fighters[c.id].level>=Z.MAX_LEVEL).length;}

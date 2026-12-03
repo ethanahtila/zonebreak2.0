@@ -54,7 +54,7 @@ guide override had prevented the backward phase.
 
 Through 5,000: 25 trophies per stop. After 5,000: 50. After 10,000: 100.
 After 20,000: 200, through the existing 1,000,000 end (5,300 stops total).
-Zones pay 5 at 200, 1,200, 2,200 and each subsequent +1,000 milestone.
+Zones pay 50 at 200, 1,200, 2,200 and each subsequent +1,000 milestone.
 Mode/common-starter unlocks, Ranked at 1,000 and Legendary lootboxes at each
 later 1,000 remain. Other rewards keep their seeded identity at retained stops.
 

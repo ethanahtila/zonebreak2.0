@@ -1,32 +1,23 @@
-ZONEBREAK 1.8.3 verification — December 2, 2026
+ZONEBREAK 1.9.6 — verified December 3, 2026
 
-npm ci --omit=dev: passed; synchronized package/lockfile versions.
-node build.cjs: passed; fully embedded PLAY.html, approximately 747 KiB.
-npm test: 305 passed, 0 failed.
+331 tests passed, zero failures.
+npm ci --omit=dev passed.
+JavaScript syntax checks passed.
+Standalone PLAY.html regenerated from the release sources.
+Live local HTTP checks: /health, /, /app.js, /core.js and /PLAY.html passed.
+/health reports version 1.9.6.
 
-Five distinct finite named maps per family (45 including Training), every
-five-map daily rotation, shared Showdown/Mutation pools, Ranked map coverage,
-spawn/objective paths and all eight terrain states on all five Zonebreak maps.
-Native renderer previews of soccer and Zonebreak geometry were inspected.
+Covered: owned level-16 Ranked entry and level-17–20 Ranked bots; Zones daily
+limits, 50-Zone road claims, profile persistence and 1,000-Zone machine; online
+party invitation UI, shared fighter portraits, capacity, leader checks, matched
+team integrity, queue counts, cancellations, disconnects and return/requeue;
+ten-human 5v5 and Showdown matchmaking; three-map pools; all nine daily 5v5
+mode/map combinations and Eastern midnight/DST transitions; Wipeout scoring,
+respawns, bot navigation and synchronized online results; 5v5 Knockout round
+wins; 5v5 Soccer kickoffs, friction and finite powered shots; original mobile,
+progression, fighter, Ranked, map, rendering and multiplayer regression tests.
 
-Soccer: mirrored goal-front blockers, clear kickoff areas and upper/lower
-approaches, finite timestep-independent rolling friction, lower-energy bounces,
-no high-speed wall tunneling or carried/kicked wall offset clipping. Center
-shots fail; going around cover can score on all five pitches. Six-bot matches
-finish; intermission/countdown time is included in the simulation tick budget.
-
-Power shots: full Super consumption for all classes, longer finite range,
-visible vector flame, normal harmless catching, exactly one same-team return
-inside 1.5 seconds, no chain on the next catch, expiration, opponent/original
-kicker catches, fresh Super renewal, stop/goal/kickoff cleanup and independent
-kick vs weapon cooldowns. Mobile Super aiming/release and finite power aimer
-are checked. Real WebSocket matches verify synchronized rolling/stopping and
-one natural three-player power relay before the final catch clears power.
-
-All previous Foundations, progression, profile, Ranked draft/bans, mobile,
-multiplayer, roster, combat and production startup/health/asset tests pass.
-No higher network update rate or larger terrain-buffer cache was introduced.
-
-UI assertions use the real client with a DOM/canvas fixture; visual geometry
-inspection uses the native canvas renderer. Public Render deployment and
-physical-device interaction/layout have not been verified here.
+Hosting: Node 24, npm ci --omit=dev, npm start, /health.
+Docker context: .
+Upload the contents of ZONEBREAK/ to the existing GitHub repository root.
+This package has not been deployed to your Render service from this session.

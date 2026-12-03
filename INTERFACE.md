@@ -1,4 +1,4 @@
-# ZONEBREAK 1.8.3 interface
+# ZONEBREAK 1.9.6 interface
 
 The requested reference uses a central selected fighter, side navigation, progression shortcuts and an event selector beside the main Play action. This update adopts that arrangement with ZONEBREAK's existing vector art, original colors and existing game rules. It does not include Brawl Stars assets or import its economy, unlock requirements or matchmaking rules.
 
@@ -77,3 +77,22 @@ of the fighter weapon. Super becomes POWER SHOT, costs a full Super and adds a
 flame. One teammate return remains powered for 1.5 seconds; the next catch ends
 power. The catcher's countdown appears in Super status. The existing mobile
 hold/drag/release controls are retained.
+
+
+## Ranked eligibility — 1.9.6
+
+PLAY RANKED requires an owned selected fighter at level 16 or higher, plus the
+existing Trophy Road/rank requirements. The draft lists only eligible owned
+fighters and explains the level-16 minimum. Under-level highlighted selections,
+forged picks and invalid build changes are rejected. Bot fill and replacement
+levels are independently randomized from 17 through 20. Other-mode collection,
+upgrading, matchmaking and bot scaling remain unchanged.
+
+1.9.6: Online parties
+FRIENDS opens mode selection. CREATE ONLINE PARTY uses the selected team mode;
+JOIN PARTY accepts an invitation code or full link. The party screen displays
+all members’ actual fighter artwork, names, levels and trophies together. Copy
+the invitation or share the code. Only the leader can choose modes and search.
+The search locks builds; cancel returns everyone. Parties occupy a single team.
+The daily event card shows today’s 5v5 mode and its current map. 3v3 Wipeout
+remains separate; in-match HUD displays the elimination target.

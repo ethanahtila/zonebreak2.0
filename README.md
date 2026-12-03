@@ -1,4 +1,32 @@
-# ZONEBREAK 1.8.3 — Five maps and soccer power shots
+# ZONEBREAK 1.9.6 — Parties and team events
+
+**1.9.6:** Online parties join through invitation links or codes, display their
+fighters together, and search casual online queues as one team. Use FRIENDS →
+CREATE ONLINE PARTY, invite friends, then FIND ONLINE MATCH. This is separate
+from private friends rooms with bots. Parties use the leader’s fighter trophy
+count to find opponents; full human matches are required. There is no saved
+friend list or new account requirement. Returning after a match keeps the party;
+leaving the room or disconnecting leaves it.
+
+Zones now pay **20 per first-five daily wins**, and **50 per Zones Trophy Road
+milestone**. Foundations remains **1,000 Zones**. Existing claimed rewards and
+balances stay saved; the higher payouts apply to newly earned rewards.
+
+**3v3 Wipeout:** first to 10 enemy fighter eliminations, respawns, no stars.
+**Daily 5v5:** Knockout → Soccer → Wipeout. First to two round wins / two goals /
+20 eliminations respectively. All these modes are outside Ranked. Three maps
+per new mode; each returning 5v5 mode advances its map, covering nine combinations
+in nine days. The event changes at midnight America/New_York (Cedarville), with
+DST handling. See PARTY-EVENTS.md for maps and access rules.
+
+**1.8.4 retained:** Ranked requires owned fighters at base level 16 or higher. This is
+checked at menu/queue entry, draft selection, automatic confirmation, build
+edits and swaps. Ranked bots receive random levels 17–20 for each fighter in
+their draft pool, independent of trophies. Draft replacements and in-match
+Ranked disconnect takeovers obey that range too. Live replacements retain
+health percentage and ownership restrictions; saved profiles are not leveled
+or downgraded. Non-Ranked bot scaling and match rules are unchanged.
+
 
 **1.8.3:** Five distinct layouts for every map family, tougher soccer goal
 approaches, natural ball slowdown and flaming Super power shots. A teammate
@@ -6,7 +34,7 @@ can return a power shot ONCE within 1.5 seconds; the next catch ends its power.
 See MAPS.md for all 45 map names, shared pools, physics and controls.
 
 
-**1.8.2 progression retained:** Trophy Road now grants 5 Zones at 200 and every +1,000
+**1.8.2 progression retained:** Trophy Road now grants 50 Zones at 200 and every +1,000
 trophies, with 50-trophy stops after 5,000, 100 after 10,000 and 200 after
 20,000. Old claimed rewards are retained and passed Zone stops backfill once.
 Shop → Super Powers opens **Foundations**, the first 36-power machine, at
@@ -55,7 +83,7 @@ Touch gestures are covered with DOM/pointer-event simulation. A physical Android
 
 ## 1.7.9 Ranked flow
 
-Ranked requires 1,000 road trophies and an owned fighter for entry. Six seats form two teams of three. Bots may fill after 2:30. All players see shared mode/map wheels and a full-map preview before selecting.
+Ranked requires 1,000 road trophies and an owned fighter at base level 16 or higher for entry. Six seats form two teams of three. Bots may fill after 2:30. All players see shared mode/map wheels and a full-map preview before selecting.
 
 Diamond and above have one confirmed ban per student before fighter selection. Diamond and Mythic share a 20-second ban clock; Platinum and above alternate teams with 20 seconds per ban and no duplicate bans. Highlight then confirm to ban; unconfirmed human bans expire without applying. Confirmed bans exclude a fighter for both teams for the match. A ban cannot strand the room without a valid owned lineup.
 
